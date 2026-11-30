@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -32,9 +32,9 @@ export interface CreateApiKeyResponse {
      */
     description?: string;
     /**
-     * Secret value used for authentication. Copy and store this value securely, as it is provided only once.
+     * Date and time when the previous secret expires, and the new secret becomes the only valid secret. Present while a secret rotation is in progress.
      */
-    secret: string;
+    rotate_at?: Date;
     /**
      * Channel IDs that the API key has access to.
      */
@@ -51,6 +51,10 @@ export interface CreateApiKeyResponse {
      * Date and time of the last API key update.
      */
     updated_at: Date;
+    /**
+     * Secret value used for authentication. Copy and store this value securely, as it is provided only once.
+     */
+    secret: string;
 }
 
 /**
@@ -59,10 +63,10 @@ export interface CreateApiKeyResponse {
 export function instanceOfCreateApiKeyResponse(value: object): value is CreateApiKeyResponse {
     if (!('id' in value) || value['id'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
-    if (!('secret' in value) || value['secret'] === undefined) return false;
     if (!('permissions' in value) || value['permissions'] === undefined) return false;
     if (!('created_at' in value) || value['created_at'] === undefined) return false;
     if (!('updated_at' in value) || value['updated_at'] === undefined) return false;
+    if (!('secret' in value) || value['secret'] === undefined) return false;
     return true;
 }
 
@@ -80,11 +84,12 @@ export function CreateApiKeyResponseFromJSONTyped(json: any, ignoreDiscriminator
         'id': json['id'],
         'name': json['name'],
         'description': json['description'] == null ? undefined : json['description'],
-        'secret': json['secret'],
+        'rotate_at': json['rotate_at'] == null ? undefined : (parseDateTime(json['rotate_at'])),
         'channel_ids': json['channel_ids'] == null ? undefined : json['channel_ids'],
         'permissions': json['permissions'],
         'created_at': (json['created_at'] == null ? json['created_at'] : parseDateTime(json['created_at'])),
         'updated_at': (json['updated_at'] == null ? json['updated_at'] : parseDateTime(json['updated_at'])),
+        'secret': json['secret'],
     };
 }
 
@@ -102,11 +107,12 @@ export function CreateApiKeyResponseToJSONTyped(value?: CreateApiKeyResponse | n
         'id': value['id'],
         'name': value['name'],
         'description': value['description'],
-        'secret': value['secret'],
+        'rotate_at': value['rotate_at'] == null ? value['rotate_at'] : serializeDateTime(value['rotate_at']),
         'channel_ids': value['channel_ids'],
         'permissions': value['permissions'],
         'created_at': value['created_at'] == null ? value['created_at'] : serializeDateTime(value['created_at']),
         'updated_at': value['updated_at'] == null ? value['updated_at'] : serializeDateTime(value['updated_at']),
+        'secret': value['secret'],
     };
 }
 

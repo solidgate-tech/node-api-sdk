@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -20,9 +20,16 @@ import {
     TaxRegistrationRequestValidationToJSON,
     TaxRegistrationRequestValidationToJSONTyped,
 } from './TaxRegistrationRequestValidation';
+import type { Country } from './Country';
+import {
+    CountryFromJSON,
+    CountryFromJSONTyped,
+    CountryToJSON,
+    CountryToJSONTyped,
+} from './Country';
 
 /**
- * Tax registration entry to store for the customer. Set `validation.mode` to `AUTO` to validate the number through VIES, or to `MANUAL` to assert the status yourself. Defaults to `AUTO` when `validation` is omitted.
+ * Tax registration entry to store for the customer. Set `validation.mode` to `AUTO` to validate the number through VIES, or to `MANUAL` to assert the status yourself. Defaults to `AUTO` when `validation` is omitted. `AUTO` is supported only for EU member states and Northern Ireland (`GBR` with the `XI` prefix). Use `MANUAL` for other countries.
  * @export
  * @interface TaxRegistrationRequest
  */
@@ -38,7 +45,7 @@ export interface TaxRegistrationRequest {
     /**
      * ISO 3166-1 alpha-3 country code.
      */
-    country: string;
+    country: Country;
     /**
      * 
      */
@@ -80,7 +87,7 @@ export function TaxRegistrationRequestFromJSONTyped(json: any, ignoreDiscriminat
         
         'scheme': json['scheme'],
         'id': json['id'],
-        'country': json['country'],
+        'country': CountryFromJSON(json['country']),
         'validation': json['validation'] == null ? undefined : TaxRegistrationRequestValidationFromJSON(json['validation']),
     };
 }
@@ -98,7 +105,7 @@ export function TaxRegistrationRequestToJSONTyped(value?: TaxRegistrationRequest
         
         'scheme': value['scheme'],
         'id': value['id'],
-        'country': value['country'],
+        'country': CountryToJSON(value['country']),
         'validation': TaxRegistrationRequestValidationToJSON(value['validation']),
     };
 }

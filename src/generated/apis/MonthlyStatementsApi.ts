@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -116,7 +116,7 @@ export class MonthlyStatementsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves details for the specified <a href=\"https://docs.solidgate.com/finance/financial-reports/monthly-reports/\" target=\"_blank\">monthly statement</a>. This endpoint requires an account-level API key.
+     * Retrieves details for the specified <a href=\"https://docs.solidgate.com/finance/financial-reports/monthly-statements/\" target=\"_blank\">monthly statement</a>. This endpoint requires an account-level API key.
      * Get monthly statement
      */
     async getMonthlyStatementRaw(requestParameters: GetMonthlyStatementOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetMonthlyStatementResponse>> {
@@ -127,7 +127,7 @@ export class MonthlyStatementsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves details for the specified <a href=\"https://docs.solidgate.com/finance/financial-reports/monthly-reports/\" target=\"_blank\">monthly statement</a>. This endpoint requires an account-level API key.
+     * Retrieves details for the specified <a href=\"https://docs.solidgate.com/finance/financial-reports/monthly-statements/\" target=\"_blank\">monthly statement</a>. This endpoint requires an account-level API key.
      * Get monthly statement
      */
     async getMonthlyStatement(getMonthlyStatementRequest: GetMonthlyStatementRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetMonthlyStatementResponse> {
@@ -173,7 +173,7 @@ export class MonthlyStatementsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of <a href=\"https://docs.solidgate.com/finance/financial-reports/monthly-reports/\" target=\"_blank\">monthly statements</a>. This endpoint requires an account-level API key.
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/finance/financial-reports/monthly-statements/\" target=\"_blank\">monthly statements</a>. Results can briefly lag behind recent changes. To get the current state of a monthly statement, use <a href=\"https://api-docs.solidgate.com/api/v2/monthly-statements/get-monthly-statement\">get monthly statement</a>. This endpoint requires an account-level API key.
      * List monthly statements
      */
     async listMonthlyStatementsRaw(requestParameters: ListMonthlyStatementsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListMonthlyStatementsResponse>> {
@@ -184,7 +184,7 @@ export class MonthlyStatementsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of <a href=\"https://docs.solidgate.com/finance/financial-reports/monthly-reports/\" target=\"_blank\">monthly statements</a>. This endpoint requires an account-level API key.
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/finance/financial-reports/monthly-statements/\" target=\"_blank\">monthly statements</a>. Results can briefly lag behind recent changes. To get the current state of a monthly statement, use <a href=\"https://api-docs.solidgate.com/api/v2/monthly-statements/get-monthly-statement\">get monthly statement</a>. This endpoint requires an account-level API key.
      * List monthly statements
      */
     async listMonthlyStatements(listMonthlyStatementsRequest: ListMonthlyStatementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListMonthlyStatementsResponse> {

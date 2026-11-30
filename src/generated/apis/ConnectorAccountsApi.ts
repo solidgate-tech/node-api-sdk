@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -190,7 +190,7 @@ export class ConnectorAccountsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of dynamic descriptors of the specified connector account, newest first. For a connector account with the `STATIC` descriptor type, the list is empty. This endpoint requires an account-level API key.
+     * Returns a paginated list of dynamic descriptors of the specified connector account, newest first. For a connector account with the `STATIC` descriptor type, the list is empty. Results can briefly lag behind recent changes. This endpoint requires an account-level API key.
      * List connector account descriptors
      */
     async listConnectorAccountDescriptorsRaw(requestParameters: ListConnectorAccountDescriptorsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListConnectorAccountDescriptorsResponse>> {
@@ -201,7 +201,7 @@ export class ConnectorAccountsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of dynamic descriptors of the specified connector account, newest first. For a connector account with the `STATIC` descriptor type, the list is empty. This endpoint requires an account-level API key.
+     * Returns a paginated list of dynamic descriptors of the specified connector account, newest first. For a connector account with the `STATIC` descriptor type, the list is empty. Results can briefly lag behind recent changes. This endpoint requires an account-level API key.
      * List connector account descriptors
      */
     async listConnectorAccountDescriptors(listConnectorAccountDescriptorsRequest: ListConnectorAccountDescriptorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListConnectorAccountDescriptorsResponse> {
@@ -247,7 +247,7 @@ export class ConnectorAccountsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of connector accounts registered under your account, newest first. This endpoint requires an account-level API key.
+     * Returns a paginated list of connector accounts registered under your account, newest first. Results can briefly lag behind recent changes. To get the current state of a connector account, use <a href=\"https://api-docs.solidgate.com/api/v2/connector-accounts/get-connector-account\">get connector account</a>. This endpoint requires an account-level API key.
      * List connector accounts
      */
     async listConnectorAccountsRaw(requestParameters: ListConnectorAccountsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListConnectorAccountsResponse>> {
@@ -258,7 +258,7 @@ export class ConnectorAccountsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of connector accounts registered under your account, newest first. This endpoint requires an account-level API key.
+     * Returns a paginated list of connector accounts registered under your account, newest first. Results can briefly lag behind recent changes. To get the current state of a connector account, use <a href=\"https://api-docs.solidgate.com/api/v2/connector-accounts/get-connector-account\">get connector account</a>. This endpoint requires an account-level API key.
      * List connector accounts
      */
     async listConnectorAccounts(listConnectorAccountsRequest: ListConnectorAccountsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListConnectorAccountsResponse> {

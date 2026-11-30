@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -12,35 +12,28 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
-/**
- * Represents an invoice line item.
- * @export
- * @interface LineItemRequest
- */
-export interface LineItemRequest {
-    /**
-     * Unique <a href="https://docs.solidgate.com/billing/manage-products/prices/" target="_blank">product price</a> identifier.
-     */
-    product_price_id: string;
-    /**
-     * Number of product units.
-     */
-    quantity: number;
-    /**
-     * Line item description.
-     */
-    description?: string;
-}
+import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
+import type { LineItemCustomPrice } from './LineItemCustomPrice';
+import {
+    instanceOfLineItemCustomPrice,
+    LineItemCustomPriceFromJSON,
+    LineItemCustomPriceFromJSONTyped,
+    LineItemCustomPriceToJSON,
+} from './LineItemCustomPrice';
+import type { LineItemProductPrice } from './LineItemProductPrice';
+import {
+    instanceOfLineItemProductPrice,
+    LineItemProductPriceFromJSON,
+    LineItemProductPriceFromJSONTyped,
+    LineItemProductPriceToJSON,
+} from './LineItemProductPrice';
 
 /**
- * Check if a given object implements the LineItemRequest interface.
+ * @type LineItemRequest
+ * Represents an invoice line item.
+ * @export
  */
-export function instanceOfLineItemRequest(value: object): value is LineItemRequest {
-    if (!('product_price_id' in value) || value['product_price_id'] === undefined) return false;
-    if (!('quantity' in value) || value['quantity'] === undefined) return false;
-    return true;
-}
+export type LineItemRequest = LineItemCustomPrice | LineItemProductPrice;
 
 export function LineItemRequestFromJSON(json: any): LineItemRequest {
     return LineItemRequestFromJSONTyped(json, false);
@@ -50,16 +43,19 @@ export function LineItemRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
     if (json == null) {
         return json;
     }
-    return {
-        ...json,
-        
-        'product_price_id': json['product_price_id'],
-        'quantity': json['quantity'],
-        'description': json['description'] == null ? undefined : json['description'],
-    };
+    if (typeof json !== 'object') {
+        return json;
+    }
+    if (instanceOfLineItemCustomPrice(json)) {
+        return LineItemCustomPriceFromJSONTyped(json, true);
+    }
+    if (instanceOfLineItemProductPrice(json)) {
+        return LineItemProductPriceFromJSONTyped(json, true);
+    }
+    return json;
 }
 
-export function LineItemRequestToJSON(json: any): LineItemRequest {
+export function LineItemRequestToJSON(json: any): any {
     return LineItemRequestToJSONTyped(json, false);
 }
 
@@ -67,12 +63,15 @@ export function LineItemRequestToJSONTyped(value?: LineItemRequest | null, ignor
     if (value == null) {
         return value;
     }
-
-    return {
-        
-        'product_price_id': value['product_price_id'],
-        'quantity': value['quantity'],
-        'description': value['description'],
-    };
+    if (typeof value !== 'object') {
+        return value;
+    }
+    if (instanceOfLineItemCustomPrice(value)) {
+        return LineItemCustomPriceToJSON(value as LineItemCustomPrice);
+    }
+    if (instanceOfLineItemProductPrice(value)) {
+        return LineItemProductPriceToJSON(value as LineItemProductPrice);
+    }
+    return value;
 }
 

@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -173,7 +173,7 @@ export class SettlementsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of <a href=\"https://docs.solidgate.com/finance/financial-reports/settlements/\" target=\"_blank\">settlements</a>. This endpoint requires an account-level API key.
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/finance/financial-reports/settlements/\" target=\"_blank\">settlements</a>. Results can briefly lag behind recent changes. To get the current state of a settlement, use <a href=\"https://api-docs.solidgate.com/api/v2/settlements/get-settlement\">get settlement</a>. This endpoint requires an account-level API key.
      * List settlements
      */
     async listSettlementsRaw(requestParameters: ListSettlementsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSettlementsResponse>> {
@@ -184,7 +184,7 @@ export class SettlementsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of <a href=\"https://docs.solidgate.com/finance/financial-reports/settlements/\" target=\"_blank\">settlements</a>. This endpoint requires an account-level API key.
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/finance/financial-reports/settlements/\" target=\"_blank\">settlements</a>. Results can briefly lag behind recent changes. To get the current state of a settlement, use <a href=\"https://api-docs.solidgate.com/api/v2/settlements/get-settlement\">get settlement</a>. This endpoint requires an account-level API key.
      * List settlements
      */
     async listSettlements(listSettlementsRequest: ListSettlementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSettlementsResponse> {

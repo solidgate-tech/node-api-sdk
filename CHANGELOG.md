@@ -2,6 +2,710 @@
 
 All notable changes to this package are documented in this file.
 
+## [0.3.0] - 2026-11-30
+
+- **Breaking:** [`POST /customers/update`](https://api-docs.solidgate.com/api/v2/customers/update-customer):
+  - **Breaking:** Request property `address/country` was restricted to a list of enum values.
+  - **Breaking:** Request property `tax/registrations/items/country` was restricted to a list of enum values.
+  - Request property `business_details/legal_address/oneOf[subschema #1: Address with state]/allOf[subschema #1: CustomerAddressRequest]/country` was restricted to a list of enum values.
+  - Request property `business_details/legal_address/oneOf[subschema #2: Address]/allOf[subschema #1: CustomerAddressRequest]/country` was restricted to a list of enum values.
+  - Added the new `ABW` enum value to ``.
+  - Added the new `AGO` enum value to ``.
+  - Added the new `ANT` enum value to ``.
+  - Added the new `ARE` enum value to ``.
+  - Added the new `ATA` enum value to ``.
+  - Added the new `ATF` enum value to ``.
+  - Added the new `ATG` enum value to ``.
+  - Added the new `BDI` enum value to ``.
+  - Added the new `BEN` enum value to ``.
+  - Added the new `BES` enum value to ``.
+  - Added the new `BFA` enum value to ``.
+  - Added the new `BHS` enum value to ``.
+  - Added the new `BLZ` enum value to ``.
+  - Added the new `BOL` enum value to ``.
+  - Added the new `BVT` enum value to ``.
+  - Added the new `BWA` enum value to ``.
+  - Added the new `CAF` enum value to ``.
+  - Added the new `CIV` enum value to ``.
+  - Added the new `CMR` enum value to ``.
+  - Added the new `COD` enum value to ``.
+  - Added the new `COG` enum value to ``.
+  - Added the new `COK` enum value to ``.
+  - Added the new `COM` enum value to ``.
+  - Added the new `CUW` enum value to ``.
+  - Added the new `DJI` enum value to ``.
+  - Added the new `DMA` enum value to ``.
+  - Added the new `ERI` enum value to ``.
+  - Added the new `FJI` enum value to ``.
+  - Added the new `GAB` enum value to ``.
+  - Added the new `GHA` enum value to ``.
+  - Added the new `GMB` enum value to ``.
+  - Added the new `GNQ` enum value to ``.
+  - Added the new `GRD` enum value to ``.
+  - Added the new `GUY` enum value to ``.
+  - Added the new `HKG` enum value to ``.
+  - Added the new `JAM` enum value to ``.
+  - Added the new `KIR` enum value to ``.
+  - Added the new `KNA` enum value to ``.
+  - Added the new `LBY` enum value to ``.
+  - Added the new `LCA` enum value to ``.
+  - Added the new `MAC` enum value to ``.
+  - Added the new `MLI` enum value to ``.
+  - Added the new `MRT` enum value to ``.
+  - Added the new `MSR` enum value to ``.
+  - Added the new `MWI` enum value to ``.
+  - Added the new `NIU` enum value to ``.
+  - Added the new `NRU` enum value to ``.
+  - Added the new `PAN` enum value to ``.
+  - Added the new `PSE` enum value to ``.
+  - Added the new `QAT` enum value to ``.
+  - Added the new `RWA` enum value to ``.
+  - Added the new `SLB` enum value to ``.
+  - Added the new `SLE` enum value to ``.
+  - Added the new `SSD` enum value to ``.
+  - Added the new `STP` enum value to ``.
+  - Added the new `SUR` enum value to ``.
+  - Added the new `SXM` enum value to ``.
+  - Added the new `SYC` enum value to ``.
+  - Added the new `SYR` enum value to ``.
+  - Added the new `TCD` enum value to ``.
+  - Added the new `TGO` enum value to ``.
+  - Added the new `TKL` enum value to ``.
+  - Added the new `TLS` enum value to ``.
+  - Added the new `TON` enum value to ``.
+  - Added the new `TUV` enum value to ``.
+  - Added the new `UGA` enum value to ``.
+  - Added the new `UNSUPPORTED_TAX_REGISTRATION_AUTO_VALIDATION_COUNTRY` enum value to `code`.
+  - Added the new `VUT` enum value to ``.
+  - Added the new `WSM` enum value to ``.
+  - Added the new `YEM` enum value to ``.
+  - Added the new `ZWE` enum value to ``.
+  - Added `subschema #3: Address without postal code` to the `allOf[subschema #2]/oneOf[subschema #2: Business]/business_details/legal_address` response property `oneOf` list for the response status `200`.
+  - Added `subschema #3: Address without postal code` to the `business_details/legal_address` request property `oneOf` list.
+  - The `allOf[subschema #2]/oneOf[subschema #2: Business]/business_details/legal_address/oneOf[subschema #1: Address with state]/allOf[subschema #1: CustomerAddressRequest]/country` response property for the response status `200` was restricted to a list of enum values.
+  - The `allOf[subschema #2]/oneOf[subschema #2: Business]/business_details/legal_address/oneOf[subschema #2: Address]/allOf[subschema #1: CustomerAddressRequest]/country` response property for the response status `200` was restricted to a list of enum values.
+- **Breaking:** [`POST /invoices/update`](https://api-docs.solidgate.com/api/v2/invoices/update-invoice):
+  - **Breaking:** Request property `customer/address/country` was restricted to a list of enum values.
+  - **Breaking:** Added the pattern `^\+[1-9][0-9]{1,14}$` to the request property `customer/phone`.
+  - Added `subschema #1, subschema #2` to the `line_items/items/oneOf[subschema #1: Product price]/description` request property `allOf` list.
+  - The `line_items/items/oneOf[subschema #1: Product price]/description` request property's minLength was set to `1`.
+  - Added the pattern `\S` to the request property `line_items/items/oneOf[subschema #1: Product price]/description`.
+  - Added `subschema #2: Custom price` to the `line_items/items/` request property `oneOf` list.
+  - Added the optional property `line_items/items/product_id` to the response with the `200` status.
+- **Breaking:** [`POST /webhooks/create`](https://api-docs.solidgate.com/api/v2/webhooks/create-webhook):
+  - **Breaking:** The `event_types` request property's maxItems was decreased to `100`.
+  - **Breaking:** The `excluded_channel_ids` request property's maxItems was decreased to `150`.
+  - **Breaking:** The `included_channel_ids` request property's maxItems was decreased to `150`.
+  - **Breaking:** The `url` request property `format` changed from `none` to `uri`.
+  - Added `subschema #1, subschema #2` to the `description` request property `allOf` list.
+  - Added `subschema #1, subschema #2` to the `name` request property `allOf` list.
+  - The `description` request property's minLength was set to `1`.
+  - Added the pattern `\S` to the request property `description`.
+  - Added the pattern `\S` to the request property `name`.
+  - Removed the required property `created_at` from the response with the `200` status.
+  - Removed the required property `event_types` from the response with the `200` status.
+  - Removed the required property `id` from the response with the `200` status.
+  - Removed the required property `is_account_events_enabled` from the response with the `200` status.
+  - Removed the required property `name` from the response with the `200` status.
+  - Removed the required property `secret` from the response with the `200` status.
+  - Removed the required property `status` from the response with the `200` status.
+  - Removed the required property `updated_at` from the response with the `200` status.
+  - Removed the required property `url` from the response with the `200` status.
+  - Added `subschema #1: WebhookDomainModel, subschema #2` to the response body `allOf` list for the response status `200`.
+  - Removed the optional property `description` from the response with the `200` status.
+  - Removed the optional property `excluded_channel_ids` from the response with the `200` status.
+  - Removed the optional property `included_channel_ids` from the response with the `200` status.
+- **Breaking:** [`POST /webhooks/update`](https://api-docs.solidgate.com/api/v2/webhooks/update-webhook):
+  - **Breaking:** The `event_types` request property's maxItems was decreased to `100`.
+  - **Breaking:** The `excluded_channel_ids` request property's maxItems was decreased to `150`.
+  - **Breaking:** The `included_channel_ids` request property's maxItems was decreased to `150`.
+  - **Breaking:** The `url` request property `format` changed from `none` to `uri`.
+  - Added `subschema #1, subschema #2` to the `description` request property `allOf` list.
+  - Added `subschema #1, subschema #2` to the `name` request property `allOf` list.
+  - The `description` request property's minLength was set to `1`.
+  - Added the pattern `\S` to the request property `description`.
+  - Added the pattern `\S` to the request property `name`.
+  - The `event_types` response property's maxItems was set to `100` for the response status `200`.
+  - The `excluded_channel_ids` response property's maxItems was set to `150` for the response status `200`.
+  - The `included_channel_ids` response property's maxItems was set to `150` for the response status `200`.
+  - The `description` response property's maxLength was set to `1000` for the response status `200`.
+  - The `event_types/items/` response property's maxLength was set to `100` for the response status `200`.
+  - The `excluded_channel_ids/items/` response property's maxLength was set to `100` for the response status `200`.
+  - The `id` response property's maxLength was set to `100` for the response status `200`.
+  - The `included_channel_ids/items/` response property's maxLength was set to `100` for the response status `200`.
+  - The `name` response property's maxLength was set to `255` for the response status `200`.
+  - The `status` response property's maxLength was set to `50` for the response status `200`.
+  - The `url` response property's maxLength was set to `2048` for the response status `200`.
+- [`POST /antifraud-lists/create`](https://api-docs.solidgate.com/api/v2/antifraud-lists/create-antifraud-list):
+  - Added `subschema #1, subschema #2` to the `name` request property `allOf` list.
+  - Changed the pattern of the request property `name` from `^.*\S.*$` to `\S`.
+- [`POST /antifraud-lists/create-item`](https://api-docs.solidgate.com/api/v2/antifraud-lists/create-item-antifraud-list):
+  - Added `subschema #1, subschema #2` to the `description` request property `allOf` list.
+  - Changed the pattern of the request property `description` from `^.*\S.*$` to `\S`.
+  - The `expired_at` request property's minLength was unset from `1`.
+- [`POST /antifraud-lists/list-item`](https://api-docs.solidgate.com/api/v2/antifraud-lists/list-item-antifraud-list):
+  - Changed the pattern of the request property `allOf[subschema #1]/filters/field_value/value` from `^.*\S.*$` to `\S`.
+  - The `allOf[subschema #1]/items` response property's maxItems was set to `100` for the response status `200`.
+- [`POST /antifraud-lists/update`](https://api-docs.solidgate.com/api/v2/antifraud-lists/update-antifraud-list):
+  - Added `subschema #1, subschema #2` to the `name` request property `allOf` list.
+  - Changed the pattern of the request property `name` from `^.*\S.*$` to `\S`.
+- [`POST /api-keys/create`](https://api-docs.solidgate.com/api/v2/api-keys/create-api-key):
+  - Added `subschema #1, subschema #2` to the `description` request property `allOf` list.
+  - Added `subschema #1, subschema #2` to the `name` request property `allOf` list.
+  - The `description` request property's minLength was set to `1`.
+  - Added the pattern `\S` to the request property `description`.
+  - Added the pattern `\S` to the request property `name`.
+  - Removed the required property `created_at` from the response with the `200` status.
+  - Removed the required property `id` from the response with the `200` status.
+  - Removed the required property `name` from the response with the `200` status.
+  - Removed the required property `permissions` from the response with the `200` status.
+  - Removed the required property `secret` from the response with the `200` status.
+  - Removed the required property `updated_at` from the response with the `200` status.
+  - Added `subschema #1: ApiKeyDomainModel, subschema #2` to the response body `allOf` list for the response status `200`.
+  - Removed the optional property `channel_ids` from the response with the `200` status.
+  - Removed the optional property `description` from the response with the `200` status.
+- [`POST /api-keys/rotate`](https://api-docs.solidgate.com/api/v2/api-keys/rotate-api-key):
+  - Removed the required property `created_at` from the response with the `200` status.
+  - Removed the required property `id` from the response with the `200` status.
+  - Removed the required property `name` from the response with the `200` status.
+  - Removed the required property `permissions` from the response with the `200` status.
+  - Removed the required property `rotate_at` from the response with the `200` status.
+  - Removed the required property `rotate_secret` from the response with the `200` status.
+  - Removed the required property `updated_at` from the response with the `200` status.
+  - Added `subschema #1: ApiKeyDomainModel, subschema #2` to the response body `allOf` list for the response status `200`.
+  - Added the non-success response with the status `404`.
+  - Removed the optional property `channel_ids` from the response with the `200` status.
+  - Removed the optional property `description` from the response with the `200` status.
+- [`POST /connector-accounts/list`](https://api-docs.solidgate.com/api/v2/connector-accounts/list-connector-accounts):
+  - Added the pattern `\S` to the request property `allOf[subschema #1]/filters/connector_id/value`.
+  - Added the pattern `\S` to the request property `allOf[subschema #1]/filters/name/value`.
+  - Added the pattern `^[A-Z][A-Z0-9_]*(,[A-Z][A-Z0-9_]*)*$` to the request property `allOf[subschema #1]/filters/status/value`.
+  - The `allOf[subschema #1]/items` response property's maxItems was set to `100` for the response status `200`.
+- [`POST /connector-accounts/list-descriptors`](https://api-docs.solidgate.com/api/v2/connector-accounts/list-connector-account-descriptors):
+  - Added the pattern `^[A-Z][A-Z0-9_]*(,[A-Z][A-Z0-9_]*)*$` to the request property `allOf[subschema #1]/filters/status/value`.
+  - The `allOf[subschema #1]/items` response property's maxItems was set to `100` for the response status `200`.
+- [`POST /customers/create`](https://api-docs.solidgate.com/api/v2/customers/create-customer):
+  - Added `subschema #1, subschema #2` to the request body `allOf` list.
+  - Added the new `ABW` enum value to ``.
+  - Added the new `AGO` enum value to ``.
+  - Added the new `ANT` enum value to ``.
+  - Added the new `ARE` enum value to ``.
+  - Added the new `ATA` enum value to ``.
+  - Added the new `ATF` enum value to ``.
+  - Added the new `ATG` enum value to ``.
+  - Added the new `BDI` enum value to ``.
+  - Added the new `BEN` enum value to ``.
+  - Added the new `BES` enum value to ``.
+  - Added the new `BFA` enum value to ``.
+  - Added the new `BHS` enum value to ``.
+  - Added the new `BLZ` enum value to ``.
+  - Added the new `BOL` enum value to ``.
+  - Added the new `BVT` enum value to ``.
+  - Added the new `BWA` enum value to ``.
+  - Added the new `CAF` enum value to ``.
+  - Added the new `CIV` enum value to ``.
+  - Added the new `CMR` enum value to ``.
+  - Added the new `COD` enum value to ``.
+  - Added the new `COG` enum value to ``.
+  - Added the new `COK` enum value to ``.
+  - Added the new `COM` enum value to ``.
+  - Added the new `CUW` enum value to ``.
+  - Added the new `DJI` enum value to ``.
+  - Added the new `DMA` enum value to ``.
+  - Added the new `ERI` enum value to ``.
+  - Added the new `FJI` enum value to ``.
+  - Added the new `GAB` enum value to ``.
+  - Added the new `GHA` enum value to ``.
+  - Added the new `GMB` enum value to ``.
+  - Added the new `GNQ` enum value to ``.
+  - Added the new `GRD` enum value to ``.
+  - Added the new `GUY` enum value to ``.
+  - Added the new `HKG` enum value to ``.
+  - Added the new `JAM` enum value to ``.
+  - Added the new `KIR` enum value to ``.
+  - Added the new `KNA` enum value to ``.
+  - Added the new `LBY` enum value to ``.
+  - Added the new `LCA` enum value to ``.
+  - Added the new `MAC` enum value to ``.
+  - Added the new `MLI` enum value to ``.
+  - Added the new `MRT` enum value to ``.
+  - Added the new `MSR` enum value to ``.
+  - Added the new `MWI` enum value to ``.
+  - Added the new `NIU` enum value to ``.
+  - Added the new `NRU` enum value to ``.
+  - Added the new `PAN` enum value to ``.
+  - Added the new `PSE` enum value to ``.
+  - Added the new `QAT` enum value to ``.
+  - Added the new `RWA` enum value to ``.
+  - Added the new `SLB` enum value to ``.
+  - Added the new `SLE` enum value to ``.
+  - Added the new `SSD` enum value to ``.
+  - Added the new `STP` enum value to ``.
+  - Added the new `SUR` enum value to ``.
+  - Added the new `SXM` enum value to ``.
+  - Added the new `SYC` enum value to ``.
+  - Added the new `SYR` enum value to ``.
+  - Added the new `TCD` enum value to ``.
+  - Added the new `TGO` enum value to ``.
+  - Added the new `TKL` enum value to ``.
+  - Added the new `TLS` enum value to ``.
+  - Added the new `TON` enum value to ``.
+  - Added the new `TUV` enum value to ``.
+  - Added the new `UGA` enum value to ``.
+  - Added the new `UNSUPPORTED_TAX_REGISTRATION_AUTO_VALIDATION_COUNTRY` enum value to `code`.
+  - Added the new `VUT` enum value to ``.
+  - Added the new `WSM` enum value to ``.
+  - Added the new `YEM` enum value to ``.
+  - Added the new `ZWE` enum value to ``.
+  - Added `subschema #3: Address without postal code` to the `allOf[subschema #2]/oneOf[subschema #2: Business]/business_details/legal_address` response property `oneOf` list for the response status `200`.
+  - Removed `subschema #1, subschema #2` from the request body `allOf` list.
+  - The `allOf[subschema #2]/oneOf[subschema #2: Business]/business_details/legal_address/oneOf[subschema #1: Address with state]/allOf[subschema #1: CustomerAddressRequest]/country` response property for the response status `200` was restricted to a list of enum values.
+  - The `allOf[subschema #2]/oneOf[subschema #2: Business]/business_details/legal_address/oneOf[subschema #2: Address]/allOf[subschema #1: CustomerAddressRequest]/country` response property for the response status `200` was restricted to a list of enum values.
+- [`POST /customers/get`](https://api-docs.solidgate.com/api/v2/customers/get-customer):
+  - Added the new `ABW` enum value to ``.
+  - Added the new `AGO` enum value to ``.
+  - Added the new `ANT` enum value to ``.
+  - Added the new `ARE` enum value to ``.
+  - Added the new `ATA` enum value to ``.
+  - Added the new `ATF` enum value to ``.
+  - Added the new `ATG` enum value to ``.
+  - Added the new `BDI` enum value to ``.
+  - Added the new `BEN` enum value to ``.
+  - Added the new `BES` enum value to ``.
+  - Added the new `BFA` enum value to ``.
+  - Added the new `BHS` enum value to ``.
+  - Added the new `BLZ` enum value to ``.
+  - Added the new `BOL` enum value to ``.
+  - Added the new `BVT` enum value to ``.
+  - Added the new `BWA` enum value to ``.
+  - Added the new `CAF` enum value to ``.
+  - Added the new `CIV` enum value to ``.
+  - Added the new `CMR` enum value to ``.
+  - Added the new `COD` enum value to ``.
+  - Added the new `COG` enum value to ``.
+  - Added the new `COK` enum value to ``.
+  - Added the new `COM` enum value to ``.
+  - Added the new `CUW` enum value to ``.
+  - Added the new `DJI` enum value to ``.
+  - Added the new `DMA` enum value to ``.
+  - Added the new `ERI` enum value to ``.
+  - Added the new `FJI` enum value to ``.
+  - Added the new `GAB` enum value to ``.
+  - Added the new `GHA` enum value to ``.
+  - Added the new `GMB` enum value to ``.
+  - Added the new `GNQ` enum value to ``.
+  - Added the new `GRD` enum value to ``.
+  - Added the new `GUY` enum value to ``.
+  - Added the new `HKG` enum value to ``.
+  - Added the new `JAM` enum value to ``.
+  - Added the new `KIR` enum value to ``.
+  - Added the new `KNA` enum value to ``.
+  - Added the new `LBY` enum value to ``.
+  - Added the new `LCA` enum value to ``.
+  - Added the new `MAC` enum value to ``.
+  - Added the new `MLI` enum value to ``.
+  - Added the new `MRT` enum value to ``.
+  - Added the new `MSR` enum value to ``.
+  - Added the new `MWI` enum value to ``.
+  - Added the new `NIU` enum value to ``.
+  - Added the new `NRU` enum value to ``.
+  - Added the new `PAN` enum value to ``.
+  - Added the new `PSE` enum value to ``.
+  - Added the new `QAT` enum value to ``.
+  - Added the new `RWA` enum value to ``.
+  - Added the new `SLB` enum value to ``.
+  - Added the new `SLE` enum value to ``.
+  - Added the new `SSD` enum value to ``.
+  - Added the new `STP` enum value to ``.
+  - Added the new `SUR` enum value to ``.
+  - Added the new `SXM` enum value to ``.
+  - Added the new `SYC` enum value to ``.
+  - Added the new `SYR` enum value to ``.
+  - Added the new `TCD` enum value to ``.
+  - Added the new `TGO` enum value to ``.
+  - Added the new `TKL` enum value to ``.
+  - Added the new `TLS` enum value to ``.
+  - Added the new `TON` enum value to ``.
+  - Added the new `TUV` enum value to ``.
+  - Added the new `UGA` enum value to ``.
+  - Added the new `VUT` enum value to ``.
+  - Added the new `WSM` enum value to ``.
+  - Added the new `YEM` enum value to ``.
+  - Added the new `ZWE` enum value to ``.
+  - Added `subschema #3: Address without postal code` to the `allOf[subschema #2]/oneOf[subschema #2: Business]/business_details/legal_address` response property `oneOf` list for the response status `200`.
+  - The `allOf[subschema #2]/oneOf[subschema #2: Business]/business_details/legal_address/oneOf[subschema #1: Address with state]/allOf[subschema #1: CustomerAddressRequest]/country` response property for the response status `200` was restricted to a list of enum values.
+  - The `allOf[subschema #2]/oneOf[subschema #2: Business]/business_details/legal_address/oneOf[subschema #2: Address]/allOf[subschema #1: CustomerAddressRequest]/country` response property for the response status `200` was restricted to a list of enum values.
+- [`POST /customers/list`](https://api-docs.solidgate.com/api/v2/customers/list-customers):
+  - Added the pattern `\S` to the request property `allOf[subschema #1]/filters/email/value`.
+  - Added the pattern `\S` to the request property `allOf[subschema #1]/filters/merchant_reference/value`.
+  - Added the new `ABW` enum value to ``.
+  - Added the new `AGO` enum value to ``.
+  - Added the new `ANT` enum value to ``.
+  - Added the new `ARE` enum value to ``.
+  - Added the new `ATA` enum value to ``.
+  - Added the new `ATF` enum value to ``.
+  - Added the new `ATG` enum value to ``.
+  - Added the new `BDI` enum value to ``.
+  - Added the new `BEN` enum value to ``.
+  - Added the new `BES` enum value to ``.
+  - Added the new `BFA` enum value to ``.
+  - Added the new `BHS` enum value to ``.
+  - Added the new `BLZ` enum value to ``.
+  - Added the new `BOL` enum value to ``.
+  - Added the new `BVT` enum value to ``.
+  - Added the new `BWA` enum value to ``.
+  - Added the new `CAF` enum value to ``.
+  - Added the new `CIV` enum value to ``.
+  - Added the new `CMR` enum value to ``.
+  - Added the new `COD` enum value to ``.
+  - Added the new `COG` enum value to ``.
+  - Added the new `COK` enum value to ``.
+  - Added the new `COM` enum value to ``.
+  - Added the new `CUW` enum value to ``.
+  - Added the new `DJI` enum value to ``.
+  - Added the new `DMA` enum value to ``.
+  - Added the new `ERI` enum value to ``.
+  - Added the new `FJI` enum value to ``.
+  - Added the new `GAB` enum value to ``.
+  - Added the new `GHA` enum value to ``.
+  - Added the new `GMB` enum value to ``.
+  - Added the new `GNQ` enum value to ``.
+  - Added the new `GRD` enum value to ``.
+  - Added the new `GUY` enum value to ``.
+  - Added the new `HKG` enum value to ``.
+  - Added the new `JAM` enum value to ``.
+  - Added the new `KIR` enum value to ``.
+  - Added the new `KNA` enum value to ``.
+  - Added the new `LBY` enum value to ``.
+  - Added the new `LCA` enum value to ``.
+  - Added the new `MAC` enum value to ``.
+  - Added the new `MLI` enum value to ``.
+  - Added the new `MRT` enum value to ``.
+  - Added the new `MSR` enum value to ``.
+  - Added the new `MWI` enum value to ``.
+  - Added the new `NIU` enum value to ``.
+  - Added the new `NRU` enum value to ``.
+  - Added the new `PAN` enum value to ``.
+  - Added the new `PSE` enum value to ``.
+  - Added the new `QAT` enum value to ``.
+  - Added the new `RWA` enum value to ``.
+  - Added the new `SLB` enum value to ``.
+  - Added the new `SLE` enum value to ``.
+  - Added the new `SSD` enum value to ``.
+  - Added the new `STP` enum value to ``.
+  - Added the new `SUR` enum value to ``.
+  - Added the new `SXM` enum value to ``.
+  - Added the new `SYC` enum value to ``.
+  - Added the new `SYR` enum value to ``.
+  - Added the new `TCD` enum value to ``.
+  - Added the new `TGO` enum value to ``.
+  - Added the new `TKL` enum value to ``.
+  - Added the new `TLS` enum value to ``.
+  - Added the new `TON` enum value to ``.
+  - Added the new `TUV` enum value to ``.
+  - Added the new `UGA` enum value to ``.
+  - Added the new `VUT` enum value to ``.
+  - Added the new `WSM` enum value to ``.
+  - Added the new `YEM` enum value to ``.
+  - Added the new `ZWE` enum value to ``.
+  - Added `subschema #3: Address without postal code` to the `allOf[subschema #1]/items/items/allOf[subschema #2]/oneOf[subschema #2: Business]/business_details/legal_address` response property `oneOf` list for the response status `200`.
+  - The `allOf[subschema #1]/items/items/allOf[subschema #2]/oneOf[subschema #2: Business]/business_details/legal_address/oneOf[subschema #1: Address with state]/allOf[subschema #1: CustomerAddressRequest]/country` response property for the response status `200` was restricted to a list of enum values.
+  - The `allOf[subschema #1]/items/items/allOf[subschema #2]/oneOf[subschema #2: Business]/business_details/legal_address/oneOf[subschema #2: Address]/allOf[subschema #1: CustomerAddressRequest]/country` response property for the response status `200` was restricted to a list of enum values.
+  - The `allOf[subschema #1]/items` response property's maxItems was set to `100` for the response status `200`.
+- [`POST /financial-invoices/list`](https://api-docs.solidgate.com/api/v2/financial-invoices/list-financial-invoices):
+  - Added the pattern `\S` to the request property `allOf[subschema #1]/filters/legal_entity_id/value`.
+  - Added the pattern `^[A-Z]{3}(,[A-Z]{3})*$` to the request property `allOf[subschema #1]/filters/currency/value`.
+  - The `allOf[subschema #1]/items` response property's maxItems was set to `100` for the response status `200`.
+- [`POST /invoices/create`](https://api-docs.solidgate.com/api/v2/invoices/create-invoice):
+  - Added `subschema #1, subschema #2` to the `line_items/items/oneOf[subschema #1: Product price]/description` request property `allOf` list.
+  - The `line_items/items/oneOf[subschema #1: Product price]/description` request property's minLength was set to `1`.
+  - Added the pattern `\S` to the request property `line_items/items/oneOf[subschema #1: Product price]/description`.
+  - The `due_at` request property's minLength was unset from `1`.
+  - Added `subschema #2: Custom price` to the `line_items/items/` request property `oneOf` list.
+  - Added the optional property `line_items/items/product_id` to the response with the `200` status.
+- [`POST /invoices/list`](https://api-docs.solidgate.com/api/v2/invoices/list-invoices):
+  - Added the pattern `\S` to the request property `allOf[subschema #1]/filters/customer_id/value`.
+  - Added the pattern `\S` to the request property `allOf[subschema #1]/filters/subscription_id/value`.
+  - Added the pattern `^[A-Z][A-Z0-9_]*(,[A-Z][A-Z0-9_]*)*$` to the request property `allOf[subschema #1]/filters/status/value`.
+  - Added the optional property `allOf[subschema #1]/items/items/line_items/items/product_id` to the response with the `200` status.
+  - The `allOf[subschema #1]/items` response property's maxItems was set to `100` for the response status `200`.
+- [`POST /invoices/search`](https://api-docs.solidgate.com/api/v2/invoices/search-invoices):
+  - Added the pattern `\S` to the request property `allOf[subschema #1]/filters/customer_id/value`.
+  - Added the pattern `\S` to the request property `allOf[subschema #1]/filters/subscription_id/value`.
+  - Added the pattern `^[A-Z][A-Z0-9_]*(,[A-Z][A-Z0-9_]*)*$` to the request property `allOf[subschema #1]/filters/status/value`.
+  - Added the optional property `allOf[subschema #1]/items/items/line_items/items/product_id` to the response with the `200` status.
+  - The `allOf[subschema #1]/items` response property's maxItems was set to `100` for the response status `200`.
+- [`POST /monthly-statements/list`](https://api-docs.solidgate.com/api/v2/monthly-statements/list-monthly-statements):
+  - Added the pattern `\S` to the request property `allOf[subschema #1]/filters/legal_entity_id/value`.
+  - Added the pattern `^[A-Z]{3}(,[A-Z]{3})*$` to the request property `allOf[subschema #1]/filters/currency/value`.
+  - The `allOf[subschema #1]/items` response property's maxItems was set to `100` for the response status `200`.
+- [`POST /settlements/list`](https://api-docs.solidgate.com/api/v2/settlements/list-settlements):
+  - Added the pattern `\S` to the request property `allOf[subschema #1]/filters/legal_entity_id/value`.
+  - Added the pattern `^[A-Z]{3}(,[A-Z]{3})*$` to the request property `allOf[subschema #1]/filters/currency/value`.
+  - The `allOf[subschema #1]/items` response property's maxItems was set to `100` for the response status `200`.
+- [`POST /subscriptions/create`](https://api-docs.solidgate.com/api/v2/subscriptions/create-subscription):
+  - Added `subschema #1, subschema #2` to the `description` request property `allOf` list.
+  - The `description` request property's minLength was set to `1`.
+  - Added the pattern `\S` to the request property `description`.
+  - The `starts_at` request property's minLength was unset from `1`.
+- [`POST /subscriptions/list`](https://api-docs.solidgate.com/api/v2/subscriptions/list-subscriptions):
+  - Added the pattern `\S` to the request property `allOf[subschema #1]/filters/customer_id/value`.
+  - The `allOf[subschema #1]/items` response property's maxItems was set to `100` for the response status `200`.
+- [`POST /subscriptions/search`](https://api-docs.solidgate.com/api/v2/subscriptions/search-subscriptions):
+  - Added the pattern `\S` to the request property `allOf[subschema #1]/filters/customer_id/value`.
+  - Added the pattern `\S` to the request property `allOf[subschema #1]/filters/product_id/value`.
+  - Added the pattern `\S` to the request property `allOf[subschema #1]/filters/product_price_id/value`.
+  - Added the pattern `^[A-Z][A-Z0-9_]*(,[A-Z][A-Z0-9_]*)*$` to the request property `allOf[subschema #1]/filters/status/value`.
+  - The `allOf[subschema #1]/items` response property's maxItems was set to `100` for the response status `200`.
+- `POST webhook:CustomerCreated`:
+  - Request property `allOf[subschema #2]/data/customer/allOf[subschema #2]/oneOf[subschema #2: Business]/business_details/legal_address/oneOf[subschema #1: Address with state]/allOf[subschema #1: CustomerAddressRequest]/country` was restricted to a list of enum values.
+  - Request property `allOf[subschema #2]/data/customer/allOf[subschema #2]/oneOf[subschema #2: Business]/business_details/legal_address/oneOf[subschema #2: Address]/allOf[subschema #1: CustomerAddressRequest]/country` was restricted to a list of enum values.
+  - Added the new `ABW` enum value to ``.
+  - Added the new `AGO` enum value to ``.
+  - Added the new `ANT` enum value to ``.
+  - Added the new `ARE` enum value to ``.
+  - Added the new `ATA` enum value to ``.
+  - Added the new `ATF` enum value to ``.
+  - Added the new `ATG` enum value to ``.
+  - Added the new `BDI` enum value to ``.
+  - Added the new `BEN` enum value to ``.
+  - Added the new `BES` enum value to ``.
+  - Added the new `BFA` enum value to ``.
+  - Added the new `BHS` enum value to ``.
+  - Added the new `BLZ` enum value to ``.
+  - Added the new `BOL` enum value to ``.
+  - Added the new `BVT` enum value to ``.
+  - Added the new `BWA` enum value to ``.
+  - Added the new `CAF` enum value to ``.
+  - Added the new `CIV` enum value to ``.
+  - Added the new `CMR` enum value to ``.
+  - Added the new `COD` enum value to ``.
+  - Added the new `COG` enum value to ``.
+  - Added the new `COK` enum value to ``.
+  - Added the new `COM` enum value to ``.
+  - Added the new `CUW` enum value to ``.
+  - Added the new `DJI` enum value to ``.
+  - Added the new `DMA` enum value to ``.
+  - Added the new `ERI` enum value to ``.
+  - Added the new `FJI` enum value to ``.
+  - Added the new `GAB` enum value to ``.
+  - Added the new `GHA` enum value to ``.
+  - Added the new `GMB` enum value to ``.
+  - Added the new `GNQ` enum value to ``.
+  - Added the new `GRD` enum value to ``.
+  - Added the new `GUY` enum value to ``.
+  - Added the new `HKG` enum value to ``.
+  - Added the new `JAM` enum value to ``.
+  - Added the new `KIR` enum value to ``.
+  - Added the new `KNA` enum value to ``.
+  - Added the new `LBY` enum value to ``.
+  - Added the new `LCA` enum value to ``.
+  - Added the new `MAC` enum value to ``.
+  - Added the new `MLI` enum value to ``.
+  - Added the new `MRT` enum value to ``.
+  - Added the new `MSR` enum value to ``.
+  - Added the new `MWI` enum value to ``.
+  - Added the new `NIU` enum value to ``.
+  - Added the new `NRU` enum value to ``.
+  - Added the new `PAN` enum value to ``.
+  - Added the new `PSE` enum value to ``.
+  - Added the new `QAT` enum value to ``.
+  - Added the new `RWA` enum value to ``.
+  - Added the new `SLB` enum value to ``.
+  - Added the new `SLE` enum value to ``.
+  - Added the new `SSD` enum value to ``.
+  - Added the new `STP` enum value to ``.
+  - Added the new `SUR` enum value to ``.
+  - Added the new `SXM` enum value to ``.
+  - Added the new `SYC` enum value to ``.
+  - Added the new `SYR` enum value to ``.
+  - Added the new `TCD` enum value to ``.
+  - Added the new `TGO` enum value to ``.
+  - Added the new `TKL` enum value to ``.
+  - Added the new `TLS` enum value to ``.
+  - Added the new `TON` enum value to ``.
+  - Added the new `TUV` enum value to ``.
+  - Added the new `UGA` enum value to ``.
+  - Added the new `VUT` enum value to ``.
+  - Added the new `WSM` enum value to ``.
+  - Added the new `YEM` enum value to ``.
+  - Added the new `ZWE` enum value to ``.
+  - Added `subschema #3: Address without postal code` to the `allOf[subschema #2]/data/customer/allOf[subschema #2]/oneOf[subschema #2: Business]/business_details/legal_address` request property `oneOf` list.
+- `POST webhook:CustomerUpdated`:
+  - Request property `allOf[subschema #2]/data/customer/allOf[subschema #2]/oneOf[subschema #2: Business]/business_details/legal_address/oneOf[subschema #1: Address with state]/allOf[subschema #1: CustomerAddressRequest]/country` was restricted to a list of enum values.
+  - Request property `allOf[subschema #2]/data/customer/allOf[subschema #2]/oneOf[subschema #2: Business]/business_details/legal_address/oneOf[subschema #2: Address]/allOf[subschema #1: CustomerAddressRequest]/country` was restricted to a list of enum values.
+  - Added the new `ABW` enum value to ``.
+  - Added the new `AGO` enum value to ``.
+  - Added the new `ANT` enum value to ``.
+  - Added the new `ARE` enum value to ``.
+  - Added the new `ATA` enum value to ``.
+  - Added the new `ATF` enum value to ``.
+  - Added the new `ATG` enum value to ``.
+  - Added the new `BDI` enum value to ``.
+  - Added the new `BEN` enum value to ``.
+  - Added the new `BES` enum value to ``.
+  - Added the new `BFA` enum value to ``.
+  - Added the new `BHS` enum value to ``.
+  - Added the new `BLZ` enum value to ``.
+  - Added the new `BOL` enum value to ``.
+  - Added the new `BVT` enum value to ``.
+  - Added the new `BWA` enum value to ``.
+  - Added the new `CAF` enum value to ``.
+  - Added the new `CIV` enum value to ``.
+  - Added the new `CMR` enum value to ``.
+  - Added the new `COD` enum value to ``.
+  - Added the new `COG` enum value to ``.
+  - Added the new `COK` enum value to ``.
+  - Added the new `COM` enum value to ``.
+  - Added the new `CUW` enum value to ``.
+  - Added the new `DJI` enum value to ``.
+  - Added the new `DMA` enum value to ``.
+  - Added the new `ERI` enum value to ``.
+  - Added the new `FJI` enum value to ``.
+  - Added the new `GAB` enum value to ``.
+  - Added the new `GHA` enum value to ``.
+  - Added the new `GMB` enum value to ``.
+  - Added the new `GNQ` enum value to ``.
+  - Added the new `GRD` enum value to ``.
+  - Added the new `GUY` enum value to ``.
+  - Added the new `HKG` enum value to ``.
+  - Added the new `JAM` enum value to ``.
+  - Added the new `KIR` enum value to ``.
+  - Added the new `KNA` enum value to ``.
+  - Added the new `LBY` enum value to ``.
+  - Added the new `LCA` enum value to ``.
+  - Added the new `MAC` enum value to ``.
+  - Added the new `MLI` enum value to ``.
+  - Added the new `MRT` enum value to ``.
+  - Added the new `MSR` enum value to ``.
+  - Added the new `MWI` enum value to ``.
+  - Added the new `NIU` enum value to ``.
+  - Added the new `NRU` enum value to ``.
+  - Added the new `PAN` enum value to ``.
+  - Added the new `PSE` enum value to ``.
+  - Added the new `QAT` enum value to ``.
+  - Added the new `RWA` enum value to ``.
+  - Added the new `SLB` enum value to ``.
+  - Added the new `SLE` enum value to ``.
+  - Added the new `SSD` enum value to ``.
+  - Added the new `STP` enum value to ``.
+  - Added the new `SUR` enum value to ``.
+  - Added the new `SXM` enum value to ``.
+  - Added the new `SYC` enum value to ``.
+  - Added the new `SYR` enum value to ``.
+  - Added the new `TCD` enum value to ``.
+  - Added the new `TGO` enum value to ``.
+  - Added the new `TKL` enum value to ``.
+  - Added the new `TLS` enum value to ``.
+  - Added the new `TON` enum value to ``.
+  - Added the new `TUV` enum value to ``.
+  - Added the new `UGA` enum value to ``.
+  - Added the new `VUT` enum value to ``.
+  - Added the new `WSM` enum value to ``.
+  - Added the new `YEM` enum value to ``.
+  - Added the new `ZWE` enum value to ``.
+  - Added `subschema #3: Address without postal code` to the `allOf[subschema #2]/data/customer/allOf[subschema #2]/oneOf[subschema #2: Business]/business_details/legal_address` request property `oneOf` list.
+- [`POST /antifraud-lists/list`](https://api-docs.solidgate.com/api/v2/antifraud-lists/list-antifraud-list):
+  - The `allOf[subschema #1]/items` response property's maxItems was set to `100` for the response status `200`.
+- [`POST /api-keys/get`](https://api-docs.solidgate.com/api/v2/api-keys/get-api-key):
+  - The `channel_ids` response property's maxItems was set to `1000` for the response status `200`.
+  - The `permissions` response property's maxItems was set to `1000` for the response status `200`.
+  - The `channel_ids/items/` response property's maxLength was set to `100` for the response status `200`.
+  - The `description` response property's maxLength was set to `1000` for the response status `200`.
+  - The `id` response property's maxLength was set to `100` for the response status `200`.
+  - The `name` response property's maxLength was set to `255` for the response status `200`.
+  - The `permissions/items/` response property's maxLength was set to `100` for the response status `200`.
+- [`POST /api-keys/list`](https://api-docs.solidgate.com/api/v2/api-keys/list-api-key):
+  - The `allOf[subschema #1]/items` response property's maxItems was set to `100` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/channel_ids` response property's maxItems was set to `1000` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/permissions` response property's maxItems was set to `1000` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/channel_ids/items/` response property's maxLength was set to `100` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/description` response property's maxLength was set to `1000` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/id` response property's maxLength was set to `100` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/name` response property's maxLength was set to `255` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/permissions/items/` response property's maxLength was set to `100` for the response status `200`.
+- [`POST /channels/list`](https://api-docs.solidgate.com/api/v2/channels/list-channel):
+  - The `allOf[subschema #1]/items` response property's maxItems was set to `100` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/description` response property's maxLength was set to `255` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/environment` response property's maxLength was set to `16` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/name` response property's maxLength was set to `255` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/status` response property's maxLength was set to `8` for the response status `200`.
+- [`POST /invoices/finalize`](https://api-docs.solidgate.com/api/v2/invoices/finalize-invoice):
+  - Added the optional property `line_items/items/product_id` to the response with the `200` status.
+- [`POST /invoices/get`](https://api-docs.solidgate.com/api/v2/invoices/get-invoice):
+  - Added the optional property `line_items/items/product_id` to the response with the `200` status.
+- [`POST /invoices/void`](https://api-docs.solidgate.com/api/v2/invoices/void-invoice):
+  - Added the optional property `line_items/items/product_id` to the response with the `200` status.
+- [`POST /legal-entities/list`](https://api-docs.solidgate.com/api/v2/legal-entities/list-legal-entities):
+  - The `allOf[subschema #1]/items` response property's maxItems was set to `100` for the response status `200`.
+- [`POST /payment-instruments/list`](https://api-docs.solidgate.com/api/v2/payment-instruments/list-payment-instruments):
+  - The `allOf[subschema #1]/items` response property's maxItems was set to `100` for the response status `200`.
+- [`POST /routing-configs/get-version`](https://api-docs.solidgate.com/api/v2/routing/get-routing-config-version):
+  - The `route_sets/items/routes/items/rule/condition/oneOf[subschema #1: Simple]/right/oneOf[subschema #1: String]/value` response property's maxLength was set to `1000` for the response status `200`.
+  - The `route_sets/items/routes/items/rule/condition/oneOf[subschema #2: Complex]/conditions/items/oneOf[subschema #1: Simple]/right/oneOf[subschema #1: String]/value` response property's maxLength was set to `1000` for the response status `200`.
+  - The `route_sets/items/routes/items/rule/condition/oneOf[subschema #2: Complex]/conditions/items/oneOf[subschema #2: Complex]/conditions/items/oneOf[subschema #1: Simple]/right/oneOf[subschema #1: String]/value` response property's maxLength was set to `1000` for the response status `200`.
+  - The `route_sets/items/routes/items/rule/condition/oneOf[subschema #2: Complex]/conditions/items/oneOf[subschema #2: Complex]/conditions/items/oneOf[subschema #2: Complex]/conditions/items/right/oneOf[subschema #1: String]/value` response property's maxLength was set to `1000` for the response status `200`.
+- [`POST /routing-configs/list`](https://api-docs.solidgate.com/api/v2/routing/list-routing-configs):
+  - The `allOf[subschema #1]/items` response property's maxItems was set to `100` for the response status `200`.
+- [`POST /webhooks/get`](https://api-docs.solidgate.com/api/v2/webhooks/get-webhook):
+  - The `event_types` response property's maxItems was set to `100` for the response status `200`.
+  - The `excluded_channel_ids` response property's maxItems was set to `150` for the response status `200`.
+  - The `included_channel_ids` response property's maxItems was set to `150` for the response status `200`.
+  - The `description` response property's maxLength was set to `1000` for the response status `200`.
+  - The `event_types/items/` response property's maxLength was set to `100` for the response status `200`.
+  - The `excluded_channel_ids/items/` response property's maxLength was set to `100` for the response status `200`.
+  - The `id` response property's maxLength was set to `100` for the response status `200`.
+  - The `included_channel_ids/items/` response property's maxLength was set to `100` for the response status `200`.
+  - The `name` response property's maxLength was set to `255` for the response status `200`.
+  - The `status` response property's maxLength was set to `50` for the response status `200`.
+  - The `url` response property's maxLength was set to `2048` for the response status `200`.
+- [`POST /webhooks/list`](https://api-docs.solidgate.com/api/v2/webhooks/list-webhook):
+  - The `allOf[subschema #1]/items` response property's maxItems was set to `100` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/event_types` response property's maxItems was set to `100` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/excluded_channel_ids` response property's maxItems was set to `150` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/included_channel_ids` response property's maxItems was set to `150` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/description` response property's maxLength was set to `1000` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/event_types/items/` response property's maxLength was set to `100` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/excluded_channel_ids/items/` response property's maxLength was set to `100` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/id` response property's maxLength was set to `100` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/included_channel_ids/items/` response property's maxLength was set to `100` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/name` response property's maxLength was set to `255` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/status` response property's maxLength was set to `50` for the response status `200`.
+  - The `allOf[subschema #1]/items/items/url` response property's maxLength was set to `2048` for the response status `200`.
+- [`POST /webhooks/rotate-key`](https://api-docs.solidgate.com/api/v2/webhooks/rotate-webhook-key):
+  - The `allOf[subschema #1: WebhookDomainModel]/event_types` response property's maxItems was set to `100` for the response status `200`.
+  - The `allOf[subschema #1: WebhookDomainModel]/excluded_channel_ids` response property's maxItems was set to `150` for the response status `200`.
+  - The `allOf[subschema #1: WebhookDomainModel]/included_channel_ids` response property's maxItems was set to `150` for the response status `200`.
+  - The `allOf[subschema #1: WebhookDomainModel]/description` response property's maxLength was set to `1000` for the response status `200`.
+  - The `allOf[subschema #1: WebhookDomainModel]/event_types/items/` response property's maxLength was set to `100` for the response status `200`.
+  - The `allOf[subschema #1: WebhookDomainModel]/excluded_channel_ids/items/` response property's maxLength was set to `100` for the response status `200`.
+  - The `allOf[subschema #1: WebhookDomainModel]/id` response property's maxLength was set to `100` for the response status `200`.
+  - The `allOf[subschema #1: WebhookDomainModel]/included_channel_ids/items/` response property's maxLength was set to `100` for the response status `200`.
+  - The `allOf[subschema #1: WebhookDomainModel]/name` response property's maxLength was set to `255` for the response status `200`.
+  - The `allOf[subschema #1: WebhookDomainModel]/status` response property's maxLength was set to `50` for the response status `200`.
+  - The `allOf[subschema #1: WebhookDomainModel]/url` response property's maxLength was set to `2048` for the response status `200`.
+  - The `allOf[subschema #2]/rotate_secret` response property's maxLength was set to `100` for the response status `200`.
+- `POST webhook:InvoiceCreated`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/line_items/items/product_id`.
+- `POST webhook:InvoiceDeleted`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/line_items/items/product_id`.
+- `POST webhook:InvoiceDunningStarted`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/line_items/items/product_id`.
+- `POST webhook:InvoiceFinalizationFailed`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/line_items/items/product_id`.
+- `POST webhook:InvoiceFinalized`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/line_items/items/product_id`.
+- `POST webhook:InvoicePaid`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/line_items/items/product_id`.
+- `POST webhook:InvoicePaymentFailed`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/line_items/items/product_id`.
+- `POST webhook:InvoiceUnpaid`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/line_items/items/product_id`.
+- `POST webhook:InvoiceUpdated`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/line_items/items/product_id`.
+- `POST webhook:InvoiceVoided`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/line_items/items/product_id`.
+
 ## [0.2.0] - 2026-11-18
 
 - **Breaking:** [`POST /antifraud-lists/create-item`](https://api-docs.solidgate.com/api/v2/antifraud-lists/create-item-antifraud-list):

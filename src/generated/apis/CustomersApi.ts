@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -19,6 +19,11 @@ import {
     ConflictErrorResponseToJSON,
 } from '../models/ConflictErrorResponse';
 import {
+    type CreateCustomer422Response,
+    CreateCustomer422ResponseFromJSON,
+    CreateCustomer422ResponseToJSON,
+} from '../models/CreateCustomer422Response';
+import {
     type CreateCustomerRequest,
     CreateCustomerRequestFromJSON,
     CreateCustomerRequestToJSON,
@@ -28,11 +33,6 @@ import {
     CustomerDomainModelFromJSON,
     CustomerDomainModelToJSON,
 } from '../models/CustomerDomainModel';
-import {
-    type DeleteWebhook422Response,
-    DeleteWebhook422ResponseFromJSON,
-    DeleteWebhook422ResponseToJSON,
-} from '../models/DeleteWebhook422Response';
 import {
     type GetCustomerRequest,
     GetCustomerRequestFromJSON,
@@ -281,7 +281,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/manage-customers/customers/\" target=\"_blank\">customers</a>.
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/manage-customers/customers/\" target=\"_blank\">customers</a>. Results can briefly lag behind recent changes. To get the current state of a customer, use <a href=\"https://api-docs.solidgate.com/api/v2/customers/get-customer\">get customer</a>.
      * List customers
      */
     async listCustomersRaw(requestParameters: ListCustomersOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCustomersResponse>> {
@@ -292,7 +292,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/manage-customers/customers/\" target=\"_blank\">customers</a>.
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/manage-customers/customers/\" target=\"_blank\">customers</a>. Results can briefly lag behind recent changes. To get the current state of a customer, use <a href=\"https://api-docs.solidgate.com/api/v2/customers/get-customer\">get customer</a>.
      * List customers
      */
     async listCustomers(listCustomersRequest: ListCustomersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCustomersResponse> {

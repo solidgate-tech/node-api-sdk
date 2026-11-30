@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -199,7 +199,7 @@ export class PaymentInstrumentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/manage-customers/payment-instruments/\" target=\"_blank\">payment instruments</a> for the specified customer.
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/manage-customers/payment-instruments/\" target=\"_blank\">payment instruments</a> for the specified customer. Results can briefly lag behind recent changes. To get the current state of a payment instrument, use <a href=\"https://api-docs.solidgate.com/api/v2/payment-instruments/get-payment-instrument\">get payment instrument</a>.
      * List payment instruments
      */
     async listPaymentInstrumentsRaw(requestParameters: ListPaymentInstrumentsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListPaymentInstrumentsResponse>> {
@@ -210,7 +210,7 @@ export class PaymentInstrumentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/manage-customers/payment-instruments/\" target=\"_blank\">payment instruments</a> for the specified customer.
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/manage-customers/payment-instruments/\" target=\"_blank\">payment instruments</a> for the specified customer. Results can briefly lag behind recent changes. To get the current state of a payment instrument, use <a href=\"https://api-docs.solidgate.com/api/v2/payment-instruments/get-payment-instrument\">get payment instrument</a>.
      * List payment instruments
      */
     async listPaymentInstruments(listPaymentInstrumentsRequest: ListPaymentInstrumentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListPaymentInstrumentsResponse> {

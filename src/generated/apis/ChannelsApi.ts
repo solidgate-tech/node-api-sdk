@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -94,7 +94,7 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of channels for the specified account. This endpoint requires an account-level API key.
+     * Returns a paginated list of channels for the specified account. Results can briefly lag behind recent changes. This endpoint requires an account-level API key.
      * List channels
      */
     async listChannelRaw(requestParameters: ListChannelOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListChannelResponse>> {
@@ -105,7 +105,7 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of channels for the specified account. This endpoint requires an account-level API key.
+     * Returns a paginated list of channels for the specified account. Results can briefly lag behind recent changes. This endpoint requires an account-level API key.
      * List channels
      */
     async listChannel(listChannelRequest: ListChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListChannelResponse> {

@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -27,13 +27,20 @@ import {
     AddressWithStateFromJSONTyped,
     AddressWithStateToJSON,
 } from './AddressWithState';
+import type { AddressWithoutPostalCode } from './AddressWithoutPostalCode';
+import {
+    instanceOfAddressWithoutPostalCode,
+    AddressWithoutPostalCodeFromJSON,
+    AddressWithoutPostalCodeFromJSONTyped,
+    AddressWithoutPostalCodeToJSON,
+} from './AddressWithoutPostalCode';
 
 /**
  * @type BusinessDetailsLegalAddress
- * Registered legal address of the business.
+ * Registered legal address of the business. `postal_code` is required unless the country has no postal codes, and `state` is required in countries with states. Each option below lists its countries.
  * @export
  */
-export type BusinessDetailsLegalAddress = Address | AddressWithState;
+export type BusinessDetailsLegalAddress = Address | AddressWithState | AddressWithoutPostalCode;
 
 export function BusinessDetailsLegalAddressFromJSON(json: any): BusinessDetailsLegalAddress {
     return BusinessDetailsLegalAddressFromJSONTyped(json, false);
@@ -51,6 +58,9 @@ export function BusinessDetailsLegalAddressFromJSONTyped(json: any, ignoreDiscri
     }
     if (instanceOfAddressWithState(json)) {
         return AddressWithStateFromJSONTyped(json, true);
+    }
+    if (instanceOfAddressWithoutPostalCode(json)) {
+        return AddressWithoutPostalCodeFromJSONTyped(json, true);
     }
     return json;
 }
@@ -71,6 +81,9 @@ export function BusinessDetailsLegalAddressToJSONTyped(value?: BusinessDetailsLe
     }
     if (instanceOfAddressWithState(value)) {
         return AddressWithStateToJSON(value as AddressWithState);
+    }
+    if (instanceOfAddressWithoutPostalCode(value)) {
+        return AddressWithoutPostalCodeToJSON(value as AddressWithoutPostalCode);
     }
     return value;
 }

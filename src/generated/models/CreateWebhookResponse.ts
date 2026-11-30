@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -39,10 +39,6 @@ export interface CreateWebhookResponse {
      */
     status: CreateWebhookResponseStatusEnum;
     /**
-     * Secret value used to sign webhook payloads. Copy and store this value securely, as it is provided only once.
-     */
-    secret: string;
-    /**
      * Date and time when the webhook endpoint was created.
      */
     created_at: Date;
@@ -76,6 +72,14 @@ export interface CreateWebhookResponse {
      * Whether the webhook receives <a href="https://api-docs.solidgate.com/api/v2/webhooks">account-level events</a>. Always `true` when the webhook has no channel filter.
      */
     is_account_events_enabled: boolean;
+    /**
+     * Date and time when the previous secret expires, and the new secret becomes the only valid secret. Present while a secret rotation is in progress.
+     */
+    rotate_at?: Date;
+    /**
+     * Secret value used to sign webhook payloads. Copy and store this value securely, as it is provided only once.
+     */
+    secret: string;
 }
 
 
@@ -97,11 +101,11 @@ export function instanceOfCreateWebhookResponse(value: object): value is CreateW
     if (!('url' in value) || value['url'] === undefined) return false;
     if (!('event_types' in value) || value['event_types'] === undefined) return false;
     if (!('status' in value) || value['status'] === undefined) return false;
-    if (!('secret' in value) || value['secret'] === undefined) return false;
     if (!('created_at' in value) || value['created_at'] === undefined) return false;
     if (!('updated_at' in value) || value['updated_at'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
     if (!('is_account_events_enabled' in value) || value['is_account_events_enabled'] === undefined) return false;
+    if (!('secret' in value) || value['secret'] === undefined) return false;
     return true;
 }
 
@@ -120,7 +124,6 @@ export function CreateWebhookResponseFromJSONTyped(json: any, ignoreDiscriminato
         'url': json['url'],
         'event_types': json['event_types'],
         'status': json['status'],
-        'secret': json['secret'],
         'created_at': (json['created_at'] == null ? json['created_at'] : parseDateTime(json['created_at'])),
         'updated_at': (json['updated_at'] == null ? json['updated_at'] : parseDateTime(json['updated_at'])),
         'name': json['name'],
@@ -128,6 +131,8 @@ export function CreateWebhookResponseFromJSONTyped(json: any, ignoreDiscriminato
         'included_channel_ids': json['included_channel_ids'] == null ? undefined : json['included_channel_ids'],
         'excluded_channel_ids': json['excluded_channel_ids'] == null ? undefined : json['excluded_channel_ids'],
         'is_account_events_enabled': json['is_account_events_enabled'],
+        'rotate_at': json['rotate_at'] == null ? undefined : (parseDateTime(json['rotate_at'])),
+        'secret': json['secret'],
     };
 }
 
@@ -146,7 +151,6 @@ export function CreateWebhookResponseToJSONTyped(value?: CreateWebhookResponse |
         'url': value['url'],
         'event_types': value['event_types'],
         'status': value['status'],
-        'secret': value['secret'],
         'created_at': value['created_at'] == null ? value['created_at'] : serializeDateTime(value['created_at']),
         'updated_at': value['updated_at'] == null ? value['updated_at'] : serializeDateTime(value['updated_at']),
         'name': value['name'],
@@ -154,6 +158,8 @@ export function CreateWebhookResponseToJSONTyped(value?: CreateWebhookResponse |
         'included_channel_ids': value['included_channel_ids'],
         'excluded_channel_ids': value['excluded_channel_ids'],
         'is_account_events_enabled': value['is_account_events_enabled'],
+        'rotate_at': value['rotate_at'] == null ? value['rotate_at'] : serializeDateTime(value['rotate_at']),
+        'secret': value['secret'],
     };
 }
 

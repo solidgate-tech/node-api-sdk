@@ -153,7 +153,7 @@ export namespace Solidgate {
     export import AcquiringBankModel = models.AcquiringBankModel;
     export import Address = models.Address;
     export import AddressWithState = models.AddressWithState;
-    export import AddressWithStateCountryEnum = models.AddressWithStateCountryEnum;
+    export import AddressWithoutPostalCode = models.AddressWithoutPostalCode;
     export import AntifraudDecisionEnum = models.AntifraudDecisionEnum;
     export import AntifraudFieldEnum = models.AntifraudFieldEnum;
     export import AntifraudListDomainModel = models.AntifraudListDomainModel;
@@ -199,6 +199,7 @@ export namespace Solidgate {
     export import ConnectorAccountDomainModelPaymentMethodsEnum = models.ConnectorAccountDomainModelPaymentMethodsEnum;
     export import ConnectorAccountDomainModelPaymentFeaturesEnum = models.ConnectorAccountDomainModelPaymentFeaturesEnum;
     export import ConnectorAccountDomainModelRequiredFieldsEnum = models.ConnectorAccountDomainModelRequiredFieldsEnum;
+    export import Country = models.Country;
     export import CouponCodeDiscount = models.CouponCodeDiscount;
     export import CouponIdDiscount = models.CouponIdDiscount;
     export import CreateAntifraudListItemRequest = models.CreateAntifraudListItemRequest;
@@ -207,6 +208,8 @@ export namespace Solidgate {
     export import CreateApiKey422ResponseCodeEnum = models.CreateApiKey422ResponseCodeEnum;
     export import CreateApiKeyRequest = models.CreateApiKeyRequest;
     export import CreateApiKeyResponse = models.CreateApiKeyResponse;
+    export import CreateCustomer422Response = models.CreateCustomer422Response;
+    export import CreateCustomer422ResponseCodeEnum = models.CreateCustomer422ResponseCodeEnum;
     export import CreateCustomerRequest = models.CreateCustomerRequest;
     export import CreateCustomerRequestTypeEnum = models.CreateCustomerRequestTypeEnum;
     export import CreateCustomerRequestAllOfConfiguration = models.CreateCustomerRequestAllOfConfiguration;
@@ -348,6 +351,8 @@ export namespace Solidgate {
     export import InvoiceVoidedEventModelData = models.InvoiceVoidedEventModelData;
     export import LegalEntityDomainModel = models.LegalEntityDomainModel;
     export import LineItemAmountDetailsModel = models.LineItemAmountDetailsModel;
+    export import LineItemCustomPrice = models.LineItemCustomPrice;
+    export import LineItemCustomPriceCustomPrice = models.LineItemCustomPriceCustomPrice;
     export import LineItemModel = models.LineItemModel;
     export import LineItemModelTax = models.LineItemModelTax;
     export import LineItemModelTaxModeEnum = models.LineItemModelTaxModeEnum;
@@ -472,6 +477,7 @@ export namespace Solidgate {
     export import MonthlyStatementFileModel = models.MonthlyStatementFileModel;
     export import MonthlyStatementFileModelTypeEnum = models.MonthlyStatementFileModelTypeEnum;
     export import MonthlyStatementFileModelStatusEnum = models.MonthlyStatementFileModelStatusEnum;
+    export import NoPostalCodeCountryCodes = models.NoPostalCodeCountryCodes;
     export import NotFoundErrorResponse = models.NotFoundErrorResponse;
     export import NotFoundErrorResponseCodeEnum = models.NotFoundErrorResponseCodeEnum;
     export import Now = models.Now;
@@ -614,6 +620,7 @@ export namespace Solidgate {
     export import SpecificDate1ModeEnum = models.SpecificDate1ModeEnum;
     export import SpecificDate2 = models.SpecificDate2;
     export import SpecificDate2ModeEnum = models.SpecificDate2ModeEnum;
+    export import StateCountryCodes = models.StateCountryCodes;
     export import StateErrorResponse = models.StateErrorResponse;
     export import StepModel = models.StepModel;
     export import StepModelStatusEnum = models.StepModelStatusEnum;

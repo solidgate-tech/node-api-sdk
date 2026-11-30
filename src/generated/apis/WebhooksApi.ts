@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -388,7 +388,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of webhook endpoints.
+     * Returns a paginated list of webhook endpoints. Results can briefly lag behind recent changes. To get the current state of a webhook endpoint, use <a href=\"https://api-docs.solidgate.com/api/v2/webhooks/get-webhook\">get webhook</a>.
      * List webhooks
      */
     async listWebhookRaw(requestParameters: ListWebhookOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListWebhookResponse>> {
@@ -399,7 +399,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of webhook endpoints.
+     * Returns a paginated list of webhook endpoints. Results can briefly lag behind recent changes. To get the current state of a webhook endpoint, use <a href=\"https://api-docs.solidgate.com/api/v2/webhooks/get-webhook\">get webhook</a>.
      * List webhooks
      */
     async listWebhook(listWebhookRequest: ListWebhookRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListWebhookResponse> {

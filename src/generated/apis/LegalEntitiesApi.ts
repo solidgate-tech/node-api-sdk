@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -173,7 +173,7 @@ export class LegalEntitiesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of legal entities registered under your account. This endpoint requires an account-level API key.
+     * Returns a paginated list of legal entities registered under your account. Results can briefly lag behind recent changes. To get the current state of a legal entity, use <a href=\"https://api-docs.solidgate.com/api/v2/legal-entities/get-legal-entity\">get legal entity</a>. This endpoint requires an account-level API key.
      * List legal entities
      */
     async listLegalEntitiesRaw(requestParameters: ListLegalEntitiesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListLegalEntityResponse>> {
@@ -184,7 +184,7 @@ export class LegalEntitiesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of legal entities registered under your account. This endpoint requires an account-level API key.
+     * Returns a paginated list of legal entities registered under your account. Results can briefly lag behind recent changes. To get the current state of a legal entity, use <a href=\"https://api-docs.solidgate.com/api/v2/legal-entities/get-legal-entity\">get legal entity</a>. This endpoint requires an account-level API key.
      * List legal entities
      */
     async listLegalEntities(listLegalEntityRequest: ListLegalEntityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListLegalEntityResponse> {

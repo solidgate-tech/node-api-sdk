@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -498,7 +498,7 @@ export class InvoicesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/invoicing/invoicing-overview/\" target=\"_blank\">invoices</a>. Results can briefly lag behind recent changes. To get the current state of an invoice, use <a href=\"#tag/Invoices/operation/get-invoice\">get invoice</a>.
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/invoicing/invoicing-overview/\" target=\"_blank\">invoices</a>. Results can briefly lag behind recent changes. To get the current state of an invoice, use <a href=\"https://api-docs.solidgate.com/api/v2/invoices/get-invoice\">get invoice</a>.
      * List invoices
      */
     async listInvoicesRaw(requestParameters: ListInvoicesOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListInvoicesResponse>> {
@@ -509,7 +509,7 @@ export class InvoicesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/invoicing/invoicing-overview/\" target=\"_blank\">invoices</a>. Results can briefly lag behind recent changes. To get the current state of an invoice, use <a href=\"#tag/Invoices/operation/get-invoice\">get invoice</a>.
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/invoicing/invoicing-overview/\" target=\"_blank\">invoices</a>. Results can briefly lag behind recent changes. To get the current state of an invoice, use <a href=\"https://api-docs.solidgate.com/api/v2/invoices/get-invoice\">get invoice</a>.
      * List invoices
      */
     async listInvoices(listInvoicesRequest: ListInvoicesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListInvoicesResponse> {
@@ -615,7 +615,7 @@ export class InvoicesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/invoicing/invoicing-overview/\" target=\"_blank\">invoices</a> that match the specified filters, ordered newest first. Results are eventually consistent, so new and updated records are not immediately searchable. Do not use this endpoint for read-after-write flows. To get the current state of an invoice, use <a href=\"#tag/Invoices/operation/get-invoice\">get invoice</a>.
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/invoicing/invoicing-overview/\" target=\"_blank\">invoices</a> that match the specified filters, ordered newest first. Results are eventually consistent, so new and updated records are not immediately searchable. Do not use this endpoint for read-after-write flows. To get the current state of an invoice, use <a href=\"https://api-docs.solidgate.com/api/v2/invoices/get-invoice\">get invoice</a>.
      * Search invoices
      */
     async searchInvoicesRaw(requestParameters: SearchInvoicesOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchInvoicesResponse>> {
@@ -626,7 +626,7 @@ export class InvoicesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/invoicing/invoicing-overview/\" target=\"_blank\">invoices</a> that match the specified filters, ordered newest first. Results are eventually consistent, so new and updated records are not immediately searchable. Do not use this endpoint for read-after-write flows. To get the current state of an invoice, use <a href=\"#tag/Invoices/operation/get-invoice\">get invoice</a>.
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/invoicing/invoicing-overview/\" target=\"_blank\">invoices</a> that match the specified filters, ordered newest first. Results are eventually consistent, so new and updated records are not immediately searchable. Do not use this endpoint for read-after-write flows. To get the current state of an invoice, use <a href=\"https://api-docs.solidgate.com/api/v2/invoices/get-invoice\">get invoice</a>.
      * Search invoices
      */
     async searchInvoices(searchInvoicesRequest: SearchInvoicesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchInvoicesResponse> {

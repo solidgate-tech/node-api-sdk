@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -333,7 +333,7 @@ export class ReportsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns reports available to the current API key, sorted by creation date (newest first). The response includes only report types the API key has access to. Supports cursor-based pagination.
+     * Returns a paginated list of reports available to the current API key, newest first. The response includes only report types the API key has access to. Results can briefly lag behind recent changes. To get the current state of a report, use <a href=\"https://api-docs.solidgate.com/api/v2/reports/get-report\">get report</a>.
      * List reports
      */
     async listReportsRaw(requestParameters: ListReportsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListReportsResponse>> {
@@ -344,7 +344,7 @@ export class ReportsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns reports available to the current API key, sorted by creation date (newest first). The response includes only report types the API key has access to. Supports cursor-based pagination.
+     * Returns a paginated list of reports available to the current API key, newest first. The response includes only report types the API key has access to. Results can briefly lag behind recent changes. To get the current state of a report, use <a href=\"https://api-docs.solidgate.com/api/v2/reports/get-report\">get report</a>.
      * List reports
      */
     async listReports(listReportsRequest: ListReportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListReportsResponse> {

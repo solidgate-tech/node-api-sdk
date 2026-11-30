@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface Auto {
     /**
-     * Validates the tax registration through VIES. Validation runs asynchronously.
+     * Validates the tax registration through VIES. Validation runs asynchronously. Supported only for EU member states and Northern Ireland.
      */
     mode?: AutoModeEnum;
 }

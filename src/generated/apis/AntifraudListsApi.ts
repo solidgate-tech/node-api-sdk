@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -456,7 +456,7 @@ export class AntifraudListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of antifraud lists.
+     * Returns a paginated list of antifraud lists. Results can briefly lag behind recent changes. To get the current state of an antifraud list, use <a href=\"https://api-docs.solidgate.com/api/v2/antifraud-lists/get-antifraud-list\">get antifraud list</a>.
      * List antifraud lists
      */
     async listAntifraudListRaw(requestParameters: ListAntifraudListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListAntifraudListsResponse>> {
@@ -467,7 +467,7 @@ export class AntifraudListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of antifraud lists.
+     * Returns a paginated list of antifraud lists. Results can briefly lag behind recent changes. To get the current state of an antifraud list, use <a href=\"https://api-docs.solidgate.com/api/v2/antifraud-lists/get-antifraud-list\">get antifraud list</a>.
      * List antifraud lists
      */
     async listAntifraudList(listAntifraudListsRequest: ListAntifraudListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListAntifraudListsResponse> {
@@ -513,7 +513,7 @@ export class AntifraudListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of antifraud list items.
+     * Returns a paginated list of antifraud list items. Results can briefly lag behind recent changes.
      * List antifraud list items
      */
     async listItemAntifraudListRaw(requestParameters: ListItemAntifraudListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListAntifraudListItemsResponse>> {
@@ -524,7 +524,7 @@ export class AntifraudListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of antifraud list items.
+     * Returns a paginated list of antifraud list items. Results can briefly lag behind recent changes.
      * List antifraud list items
      */
     async listItemAntifraudList(listAntifraudListItemsRequest: ListAntifraudListItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListAntifraudListItemsResponse> {

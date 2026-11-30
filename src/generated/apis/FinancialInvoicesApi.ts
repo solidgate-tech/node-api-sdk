@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -173,7 +173,7 @@ export class FinancialInvoicesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of <a href=\"https://docs.solidgate.com/finance/financial-reports/financial-invoices/\" target=\"_blank\">financial invoices</a>. This endpoint requires an account-level API key.
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/finance/financial-reports/financial-invoices/\" target=\"_blank\">financial invoices</a>. Results can briefly lag behind recent changes. To get the current state of a financial invoice, use <a href=\"https://api-docs.solidgate.com/api/v2/financial-invoices/get-financial-invoice\">get financial invoice</a>. This endpoint requires an account-level API key.
      * List financial invoices
      */
     async listFinancialInvoicesRaw(requestParameters: ListFinancialInvoicesOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListFinancialInvoicesResponse>> {
@@ -184,7 +184,7 @@ export class FinancialInvoicesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of <a href=\"https://docs.solidgate.com/finance/financial-reports/financial-invoices/\" target=\"_blank\">financial invoices</a>. This endpoint requires an account-level API key.
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/finance/financial-reports/financial-invoices/\" target=\"_blank\">financial invoices</a>. Results can briefly lag behind recent changes. To get the current state of a financial invoice, use <a href=\"https://api-docs.solidgate.com/api/v2/financial-invoices/get-financial-invoice\">get financial invoice</a>. This endpoint requires an account-level API key.
      * List financial invoices
      */
     async listFinancialInvoices(listFinancialInvoicesRequest: ListFinancialInvoicesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListFinancialInvoicesResponse> {

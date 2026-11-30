@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { Country } from './Country';
+import {
+    CountryFromJSON,
+    CountryFromJSONTyped,
+    CountryToJSON,
+    CountryToJSONTyped,
+} from './Country';
+
 /**
  * Customer address.
  * @export
@@ -24,9 +32,9 @@ export interface CustomerAddressRequest {
      */
     city?: string;
     /**
-     * Country according to the ISO-3166 alpha-3 country code.
+     * 
      */
-    country?: string;
+    country?: Country;
     /**
      * Address line 1.
      */
@@ -44,6 +52,8 @@ export interface CustomerAddressRequest {
      */
     postal_code?: string;
 }
+
+
 
 /**
  * Check if a given object implements the CustomerAddressRequest interface.
@@ -64,7 +74,7 @@ export function CustomerAddressRequestFromJSONTyped(json: any, ignoreDiscriminat
         ...json,
         
         'city': json['city'] == null ? undefined : json['city'],
-        'country': json['country'] == null ? undefined : json['country'],
+        'country': json['country'] == null ? undefined : CountryFromJSON(json['country']),
         'line1': json['line1'] == null ? undefined : json['line1'],
         'line2': json['line2'] == null ? undefined : json['line2'],
         'state': json['state'] == null ? undefined : json['state'],
@@ -84,7 +94,7 @@ export function CustomerAddressRequestToJSONTyped(value?: CustomerAddressRequest
     return {
         
         'city': value['city'],
-        'country': value['country'],
+        'country': CountryToJSON(value['country']),
         'line1': value['line1'],
         'line2': value['line2'],
         'state': value['state'],

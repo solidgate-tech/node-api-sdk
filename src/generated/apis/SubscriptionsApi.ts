@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -641,7 +641,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/subscriptions/subscriptions-2.0/\" target=\"_blank\">subscriptions</a>. Results can briefly lag behind recent changes. To get the current state of a subscription, use <a href=\"#tag/Subscriptions/operation/get-subscription\">get subscription</a>.
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/subscriptions/subscriptions-2.0/\" target=\"_blank\">subscriptions</a>. Results can briefly lag behind recent changes. To get the current state of a subscription, use <a href=\"https://api-docs.solidgate.com/api/v2/subscriptions/get-subscription\">get subscription</a>.
      * List subscriptions
      */
     async listSubscriptionsRaw(requestParameters: ListSubscriptionsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionsResponse>> {
@@ -652,7 +652,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/subscriptions/subscriptions-2.0/\" target=\"_blank\">subscriptions</a>. Results can briefly lag behind recent changes. To get the current state of a subscription, use <a href=\"#tag/Subscriptions/operation/get-subscription\">get subscription</a>.
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/subscriptions/subscriptions-2.0/\" target=\"_blank\">subscriptions</a>. Results can briefly lag behind recent changes. To get the current state of a subscription, use <a href=\"https://api-docs.solidgate.com/api/v2/subscriptions/get-subscription\">get subscription</a>.
      * List subscriptions
      */
     async listSubscriptions(listSubscriptionsRequest: ListSubscriptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionsResponse> {
@@ -759,7 +759,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/subscriptions/subscriptions-2.0/\" target=\"_blank\">subscriptions</a> that match the specified filters, ordered newest first. Results are eventually consistent, so new and updated records are not immediately searchable. Do not use this endpoint for read-after-write flows. To get the current state of a subscription, use <a href=\"#tag/Subscriptions/operation/get-subscription\">get subscription</a>.
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/subscriptions/subscriptions-2.0/\" target=\"_blank\">subscriptions</a> that match the specified filters, ordered newest first. Results are eventually consistent, so new and updated records are not immediately searchable. Do not use this endpoint for read-after-write flows. To get the current state of a subscription, use <a href=\"https://api-docs.solidgate.com/api/v2/subscriptions/get-subscription\">get subscription</a>.
      * Search subscriptions
      */
     async searchSubscriptionsRaw(requestParameters: SearchSubscriptionsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchSubscriptionsResponse>> {
@@ -770,7 +770,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/subscriptions/subscriptions-2.0/\" target=\"_blank\">subscriptions</a> that match the specified filters, ordered newest first. Results are eventually consistent, so new and updated records are not immediately searchable. Do not use this endpoint for read-after-write flows. To get the current state of a subscription, use <a href=\"#tag/Subscriptions/operation/get-subscription\">get subscription</a>.
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/subscriptions/subscriptions-2.0/\" target=\"_blank\">subscriptions</a> that match the specified filters, ordered newest first. Results are eventually consistent, so new and updated records are not immediately searchable. Do not use this endpoint for read-after-write flows. To get the current state of a subscription, use <a href=\"https://api-docs.solidgate.com/api/v2/subscriptions/get-subscription\">get subscription</a>.
      * Search subscriptions
      */
     async searchSubscriptions(searchSubscriptionsRequest: SearchSubscriptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchSubscriptionsResponse> {

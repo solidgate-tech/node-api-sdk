@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -32,13 +32,9 @@ export interface RotateApiKeyResponse {
      */
     description?: string;
     /**
-     * New secret value used for authentication.
+     * Date and time when the previous secret expires, and the new secret becomes the only valid secret. Present while a secret rotation is in progress.
      */
-    rotate_secret: string;
-    /**
-     * Date and time when the previous secret expires and `rotate_secret` becomes the only valid secret.
-     */
-    rotate_at: Date;
+    rotate_at?: Date;
     /**
      * Channel IDs that the API key has access to.
      */
@@ -55,6 +51,10 @@ export interface RotateApiKeyResponse {
      * Date and time of the last API key update.
      */
     updated_at: Date;
+    /**
+     * New secret value used for authentication.
+     */
+    rotate_secret: string;
 }
 
 /**
@@ -63,11 +63,10 @@ export interface RotateApiKeyResponse {
 export function instanceOfRotateApiKeyResponse(value: object): value is RotateApiKeyResponse {
     if (!('id' in value) || value['id'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
-    if (!('rotate_secret' in value) || value['rotate_secret'] === undefined) return false;
-    if (!('rotate_at' in value) || value['rotate_at'] === undefined) return false;
     if (!('permissions' in value) || value['permissions'] === undefined) return false;
     if (!('created_at' in value) || value['created_at'] === undefined) return false;
     if (!('updated_at' in value) || value['updated_at'] === undefined) return false;
+    if (!('rotate_secret' in value) || value['rotate_secret'] === undefined) return false;
     return true;
 }
 
@@ -85,12 +84,12 @@ export function RotateApiKeyResponseFromJSONTyped(json: any, ignoreDiscriminator
         'id': json['id'],
         'name': json['name'],
         'description': json['description'] == null ? undefined : json['description'],
-        'rotate_secret': json['rotate_secret'],
-        'rotate_at': (json['rotate_at'] == null ? json['rotate_at'] : parseDateTime(json['rotate_at'])),
+        'rotate_at': json['rotate_at'] == null ? undefined : (parseDateTime(json['rotate_at'])),
         'channel_ids': json['channel_ids'] == null ? undefined : json['channel_ids'],
         'permissions': json['permissions'],
         'created_at': (json['created_at'] == null ? json['created_at'] : parseDateTime(json['created_at'])),
         'updated_at': (json['updated_at'] == null ? json['updated_at'] : parseDateTime(json['updated_at'])),
+        'rotate_secret': json['rotate_secret'],
     };
 }
 
@@ -108,12 +107,12 @@ export function RotateApiKeyResponseToJSONTyped(value?: RotateApiKeyResponse | n
         'id': value['id'],
         'name': value['name'],
         'description': value['description'],
-        'rotate_secret': value['rotate_secret'],
         'rotate_at': value['rotate_at'] == null ? value['rotate_at'] : serializeDateTime(value['rotate_at']),
         'channel_ids': value['channel_ids'],
         'permissions': value['permissions'],
         'created_at': value['created_at'] == null ? value['created_at'] : serializeDateTime(value['created_at']),
         'updated_at': value['updated_at'] == null ? value['updated_at'] : serializeDateTime(value['updated_at']),
+        'rotate_secret': value['rotate_secret'],
     };
 }
 

@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -38,6 +38,10 @@ export interface LineItemModel {
      * Identifier of the associated <a href="https://docs.solidgate.com/billing/manage-products/prices/" target="_blank">product price</a>.
      */
     product_price_id?: string;
+    /**
+     * Identifier of the associated <a href="https://docs.solidgate.com/billing/manage-products/products/" target="_blank">product</a>.
+     */
+    product_id?: string;
     /**
      * Line item description.
      */
@@ -87,6 +91,7 @@ export function LineItemModelFromJSONTyped(json: any, ignoreDiscriminator: boole
         ...json,
         
         'product_price_id': json['product_price_id'] == null ? undefined : json['product_price_id'],
+        'product_id': json['product_id'] == null ? undefined : json['product_id'],
         'description': json['description'] == null ? undefined : json['description'],
         'amount': json['amount'],
         'currency': json['currency'],
@@ -108,6 +113,7 @@ export function LineItemModelToJSONTyped(value?: LineItemModel | null, ignoreDis
     return {
         
         'product_price_id': value['product_price_id'],
+        'product_id': value['product_id'],
         'description': value['description'],
         'amount': value['amount'],
         'currency': value['currency'],

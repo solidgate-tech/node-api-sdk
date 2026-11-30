@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -32,7 +32,7 @@ export interface ApiKeyDomainModel {
      */
     description?: string;
     /**
-     * Date and time of the secret rotation.
+     * Date and time when the previous secret expires, and the new secret becomes the only valid secret. Present while a secret rotation is in progress.
      */
     rotate_at?: Date;
     /**

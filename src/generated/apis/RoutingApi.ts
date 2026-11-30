@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -247,7 +247,7 @@ export class RoutingApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of routing configurations.
+     * Returns a paginated list of routing configurations. Results can briefly lag behind recent changes. To get the current state of a routing configuration, use <a href=\"https://api-docs.solidgate.com/api/v2/routing/get-routing-config\">get routing configuration</a>.
      * List routing configurations
      */
     async listRoutingConfigsRaw(requestParameters: ListRoutingConfigsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListRoutingConfigsResponse>> {
@@ -258,7 +258,7 @@ export class RoutingApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of routing configurations.
+     * Returns a paginated list of routing configurations. Results can briefly lag behind recent changes. To get the current state of a routing configuration, use <a href=\"https://api-docs.solidgate.com/api/v2/routing/get-routing-config\">get routing configuration</a>.
      * List routing configurations
      */
     async listRoutingConfigs(listRoutingConfigsRequest: ListRoutingConfigsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListRoutingConfigsResponse> {

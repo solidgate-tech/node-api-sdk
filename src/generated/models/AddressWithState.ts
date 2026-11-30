@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { StateCountryCodes } from './StateCountryCodes';
+import {
+    StateCountryCodesFromJSON,
+    StateCountryCodesFromJSONTyped,
+    StateCountryCodesToJSON,
+    StateCountryCodesToJSONTyped,
+} from './StateCountryCodes';
+
 /**
  * 
  * @export
@@ -24,9 +32,9 @@ export interface AddressWithState {
      */
     city?: string;
     /**
-     * Country according to the ISO-3166 alpha-3 country code.
+     * 
      */
-    country: AddressWithStateCountryEnum;
+    country: StateCountryCodes;
     /**
      * Address line 1.
      */
@@ -45,23 +53,6 @@ export interface AddressWithState {
     postal_code?: string;
 }
 
-
-/**
- * @export
- */
-export const AddressWithStateCountryEnum = {
-    Aus: 'AUS',
-    Bra: 'BRA',
-    Can: 'CAN',
-    Chn: 'CHN',
-    Ind: 'IND',
-    Kor: 'KOR',
-    Mex: 'MEX',
-    Mys: 'MYS',
-    Nzl: 'NZL',
-    Usa: 'USA',
-} as const;
-export type AddressWithStateCountryEnum = typeof AddressWithStateCountryEnum[keyof typeof AddressWithStateCountryEnum];
 
 
 /**
@@ -84,7 +75,7 @@ export function AddressWithStateFromJSONTyped(json: any, ignoreDiscriminator: bo
         ...json,
         
         'city': json['city'] == null ? undefined : json['city'],
-        'country': json['country'],
+        'country': StateCountryCodesFromJSON(json['country']),
         'line1': json['line1'] == null ? undefined : json['line1'],
         'line2': json['line2'] == null ? undefined : json['line2'],
         'state': json['state'] == null ? undefined : json['state'],
@@ -104,7 +95,7 @@ export function AddressWithStateToJSONTyped(value?: AddressWithState | null, ign
     return {
         
         'city': value['city'],
-        'country': value['country'],
+        'country': StateCountryCodesToJSON(value['country']),
         'line1': value['line1'],
         'line2': value['line2'],
         'state': value['state'],

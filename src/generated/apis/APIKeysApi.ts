@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -291,7 +291,7 @@ export class APIKeysApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of API keys for the specified account. This endpoint requires an account-level API key.
+     * Returns a paginated list of API keys for the specified account. Results can briefly lag behind recent changes. To get the current state of an API key, use <a href=\"https://api-docs.solidgate.com/api/v2/api-keys/get-api-key\">get API key</a>. This endpoint requires an account-level API key.
      * List API keys
      */
     async listApiKeyRaw(requestParameters: ListApiKeyOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListApiKeyResponse>> {
@@ -302,7 +302,7 @@ export class APIKeysApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a paginated list of API keys for the specified account. This endpoint requires an account-level API key.
+     * Returns a paginated list of API keys for the specified account. Results can briefly lag behind recent changes. To get the current state of an API key, use <a href=\"https://api-docs.solidgate.com/api/v2/api-keys/get-api-key\">get API key</a>. This endpoint requires an account-level API key.
      * List API keys
      */
     async listApiKey(listApiKeyRequest: ListApiKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListApiKeyResponse> {

@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Solidgate API Reference
+ * Solidgate • API reference
  * Generated from the Solidgate public OpenAPI specification.
  *
  * The version of the OpenAPI document: 2.0.0
@@ -43,6 +43,7 @@ export interface UpdateCustomer422Response {
 export const UpdateCustomer422ResponseCodeEnum = {
     InvalidDefaultPaymentInstrument: 'INVALID_DEFAULT_PAYMENT_INSTRUMENT',
     InvalidCustomerTypeTransition: 'INVALID_CUSTOMER_TYPE_TRANSITION',
+    UnsupportedTaxRegistrationAutoValidationCountry: 'UNSUPPORTED_TAX_REGISTRATION_AUTO_VALIDATION_COUNTRY',
     IdempotencyKeyReused: 'IDEMPOTENCY_KEY_REUSED',
 } as const;
 export type UpdateCustomer422ResponseCodeEnum = typeof UpdateCustomer422ResponseCodeEnum[keyof typeof UpdateCustomer422ResponseCodeEnum] | (string & {});
