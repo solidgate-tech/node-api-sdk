@@ -89,11 +89,11 @@ export interface PaymentInstrumentDomainModel {
     /**
      * 
      */
-    card_details: CardDetails;
+    card_details?: CardDetails;
     /**
      * 
      */
-    paypal_details: PaypalDetails;
+    paypal_details?: PaypalDetails;
 }
 
 
@@ -129,8 +129,6 @@ export function instanceOfPaymentInstrumentDomainModel(value: object): value is 
     if (!('created_at' in value) || value['created_at'] === undefined) return false;
     if (!('updated_at' in value) || value['updated_at'] === undefined) return false;
     if (!('payment_method' in value) || value['payment_method'] === undefined) return false;
-    if (!('card_details' in value) || value['card_details'] === undefined) return false;
-    if (!('paypal_details' in value) || value['paypal_details'] === undefined) return false;
     return true;
 }
 
@@ -154,8 +152,8 @@ export function PaymentInstrumentDomainModelFromJSONTyped(json: any, ignoreDiscr
         'created_at': (json['created_at'] == null ? json['created_at'] : parseDateTime(json['created_at'])),
         'updated_at': (json['updated_at'] == null ? json['updated_at'] : parseDateTime(json['updated_at'])),
         'payment_method': BillingPaymentMethodEnumFromJSON(json['payment_method']),
-        'card_details': CardDetailsFromJSON(json['card_details']),
-        'paypal_details': PaypalDetailsFromJSON(json['paypal_details']),
+        'card_details': json['card_details'] == null ? undefined : CardDetailsFromJSON(json['card_details']),
+        'paypal_details': json['paypal_details'] == null ? undefined : PaypalDetailsFromJSON(json['paypal_details']),
     };
 }
 

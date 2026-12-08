@@ -22,7 +22,7 @@ export interface Manual {
     /**
      * Stores the tax registration with the status you assert.
      */
-    mode?: ManualModeEnum;
+    mode: ManualModeEnum;
     /**
      * Status you assert for the tax registration.
      */
@@ -56,6 +56,9 @@ export type ManualStatusEnum = typeof ManualStatusEnum[keyof typeof ManualStatus
  * Check if a given object implements the Manual interface.
  */
 export function instanceOfManual(value: object): value is Manual {
+    if (!('mode' in value) || value['mode'] === undefined) return false;
+    if (value['mode'] !== 'MANUAL') return false;
+    
     if (!('status' in value) || value['status'] === undefined) return false;
     if (!('validated_at' in value) || value['validated_at'] === undefined) return false;
     return true;
@@ -72,7 +75,7 @@ export function ManualFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ma
     return {
         ...json,
         
-        'mode': json['mode'] == null ? undefined : json['mode'],
+        'mode': json['mode'],
         'status': json['status'],
         'validated_at': (json['validated_at'] == null ? json['validated_at'] : parseDateTime(json['validated_at'])),
     };

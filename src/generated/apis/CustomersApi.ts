@@ -54,6 +54,16 @@ import {
     NotFoundErrorResponseToJSON,
 } from '../models/NotFoundErrorResponse';
 import {
+    type SearchCustomersRequest,
+    SearchCustomersRequestFromJSON,
+    SearchCustomersRequestToJSON,
+} from '../models/SearchCustomersRequest';
+import {
+    type SearchCustomersResponse,
+    SearchCustomersResponseFromJSON,
+    SearchCustomersResponseToJSON,
+} from '../models/SearchCustomersResponse';
+import {
     type TooManyRequestsErrorResponse,
     TooManyRequestsErrorResponseFromJSON,
     TooManyRequestsErrorResponseToJSON,
@@ -107,6 +117,13 @@ export interface ListCustomersOperationRequest {
      * 
      */
     listCustomersRequest: ListCustomersRequest;
+}
+
+export interface SearchCustomersOperationRequest {
+    /**
+     * 
+     */
+    searchCustomersRequest: SearchCustomersRequest;
 }
 
 export interface UpdateCustomerOperationRequest {
@@ -297,6 +314,63 @@ export class CustomersApi extends runtime.BaseAPI {
      */
     async listCustomers(listCustomersRequest: ListCustomersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCustomersResponse> {
         const response = await this.listCustomersRaw({ listCustomersRequest: listCustomersRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for searchCustomers without sending the request
+     */
+    async searchCustomersRequestOpts(requestParameters: SearchCustomersOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['searchCustomersRequest'] == null) {
+            throw new runtime.RequiredError(
+                'searchCustomersRequest',
+                'Required parameter "searchCustomersRequest" was null or undefined when calling searchCustomers().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/customers/search`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SearchCustomersRequestToJSON(requestParameters['searchCustomersRequest']),
+        };
+    }
+
+    /**
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/manage-customers/customers/\" target=\"_blank\">customers</a> that match the specified filters, ordered newest first. Results are eventually consistent, so new and updated records are not immediately searchable. Do not use this endpoint for read-after-write flows. To get the current state of a customer, use <a href=\"https://api-docs.solidgate.com/api/v2/customers/get-customer\">get customer</a>.
+     * Search customers
+     */
+    async searchCustomersRaw(requestParameters: SearchCustomersOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchCustomersResponse>> {
+        const requestOptions = await this.searchCustomersRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SearchCustomersResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Returns a paginated list of <a href=\"https://docs.solidgate.com/billing/manage-customers/customers/\" target=\"_blank\">customers</a> that match the specified filters, ordered newest first. Results are eventually consistent, so new and updated records are not immediately searchable. Do not use this endpoint for read-after-write flows. To get the current state of a customer, use <a href=\"https://api-docs.solidgate.com/api/v2/customers/get-customer\">get customer</a>.
+     * Search customers
+     */
+    async searchCustomers(searchCustomersRequest: SearchCustomersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchCustomersResponse> {
+        const response = await this.searchCustomersRaw({ searchCustomersRequest: searchCustomersRequest }, initOverrides);
         return await response.value();
     }
 

@@ -30,11 +30,11 @@ export interface Paid {
     /**
      * 
      */
-    period_config?: TrialPeriodConfigModel;
+    period_config: TrialPeriodConfigModel;
     /**
      * Trial type. Charge is applied according to the specified amount.
      */
-    type?: PaidTypeEnum;
+    type: PaidTypeEnum;
     /**
      * Trial amount in minor units.
      */
@@ -59,6 +59,10 @@ export type PaidTypeEnum = typeof PaidTypeEnum[keyof typeof PaidTypeEnum];
  * Check if a given object implements the Paid interface.
  */
 export function instanceOfPaid(value: object): value is Paid {
+    if (!('period_config' in value) || value['period_config'] === undefined) return false;
+    if (!('type' in value) || value['type'] === undefined) return false;
+    if (value['type'] !== 'PAID') return false;
+    
     if (!('amount' in value) || value['amount'] === undefined) return false;
     return true;
 }
@@ -74,8 +78,8 @@ export function PaidFromJSONTyped(json: any, ignoreDiscriminator: boolean): Paid
     return {
         ...json,
         
-        'period_config': json['period_config'] == null ? undefined : TrialPeriodConfigModelFromJSON(json['period_config']),
-        'type': json['type'] == null ? undefined : json['type'],
+        'period_config': TrialPeriodConfigModelFromJSON(json['period_config']),
+        'type': json['type'],
         'amount': json['amount'],
         'settle_interval': json['settle_interval'] == null ? undefined : json['settle_interval'],
     };

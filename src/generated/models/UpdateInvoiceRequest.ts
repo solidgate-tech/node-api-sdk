@@ -50,7 +50,7 @@ export interface UpdateInvoiceRequest {
      */
     id: string;
     /**
-     * Line items applied to the invoice.
+     * Line items applied to the invoice. Each line item must reference a one-time product. Recurring products are rejected with `PRODUCT_NOT_ONE_TIME`.
      */
     line_items?: Array<LineItemRequest>;
     /**
@@ -61,6 +61,10 @@ export interface UpdateInvoiceRequest {
      * Additional notes for the invoice.
      */
     notes?: string | null;
+    /**
+     * Set of key-value pairs attached to the invoice.
+     */
+    metadata?: { [key: string]: string; } | null;
     /**
      * Date and time when the invoice is due, truncated to whole seconds. Must be in the future and no more than 1 year from now.
      */
@@ -95,6 +99,7 @@ export function UpdateInvoiceRequestFromJSONTyped(json: any, ignoreDiscriminator
         'line_items': json['line_items'] == null ? undefined : ((json['line_items'] as Array<any>).map(LineItemRequestFromJSON)),
         'discounts': json['discounts'] === undefined ? undefined : json['discounts'] === null ? null : ((json['discounts'] as Array<any>).map(CreateInvoiceRequestDiscountsInnerFromJSON)),
         'notes': json['notes'] === undefined ? undefined : json['notes'] === null ? null : json['notes'],
+        'metadata': json['metadata'] === undefined ? undefined : json['metadata'] === null ? null : json['metadata'],
         'due_at': json['due_at'] === undefined ? undefined : json['due_at'] === null ? null : (parseDateTime(json['due_at'])),
         'customer': json['customer'] == null ? undefined : UpdateInvoiceRequestCustomerFromJSON(json['customer']),
     };
@@ -116,6 +121,7 @@ export function UpdateInvoiceRequestToJSONTyped(value?: UpdateInvoiceRequest | n
         'line_items': value['line_items'] == null ? undefined : ((value['line_items'] as Array<any>).map(LineItemRequestToJSON)),
         'discounts': value['discounts'] == null ? undefined : ((value['discounts'] as Array<any>).map(CreateInvoiceRequestDiscountsInnerToJSON)),
         'notes': value['notes'],
+        'metadata': value['metadata'],
         'due_at': value['due_at'] == null ? value['due_at'] : serializeDateTime(value['due_at']),
         'customer': UpdateInvoiceRequestCustomerToJSON(value['customer']),
     };

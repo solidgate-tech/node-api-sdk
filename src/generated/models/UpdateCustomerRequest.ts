@@ -27,13 +27,13 @@ import {
     ModelConfigurationToJSON,
     ModelConfigurationToJSONTyped,
 } from './ModelConfiguration';
-import type { BusinessDetails } from './BusinessDetails';
+import type { BusinessDetailsRequest } from './BusinessDetailsRequest';
 import {
-    BusinessDetailsFromJSON,
-    BusinessDetailsFromJSONTyped,
-    BusinessDetailsToJSON,
-    BusinessDetailsToJSONTyped,
-} from './BusinessDetails';
+    BusinessDetailsRequestFromJSON,
+    BusinessDetailsRequestFromJSONTyped,
+    BusinessDetailsRequestToJSON,
+    BusinessDetailsRequestToJSONTyped,
+} from './BusinessDetailsRequest';
 import type { CustomerAddressRequest } from './CustomerAddressRequest';
 import {
     CustomerAddressRequestFromJSON,
@@ -71,7 +71,7 @@ export interface UpdateCustomerRequest {
     /**
      * Customer phone number.
      */
-    phone?: string | null;
+    phone?: string;
     /**
      * 
      */
@@ -91,7 +91,7 @@ export interface UpdateCustomerRequest {
     /**
      * 
      */
-    business_details?: BusinessDetails;
+    business_details?: BusinessDetailsRequest;
     /**
      * 
      */
@@ -146,12 +146,12 @@ export function UpdateCustomerRequestFromJSONTyped(json: any, ignoreDiscriminato
         'email': json['email'] == null ? undefined : json['email'],
         'first_name': json['first_name'] === undefined ? undefined : json['first_name'] === null ? null : json['first_name'],
         'last_name': json['last_name'] === undefined ? undefined : json['last_name'] === null ? null : json['last_name'],
-        'phone': json['phone'] === undefined ? undefined : json['phone'] === null ? null : json['phone'],
+        'phone': json['phone'] == null ? undefined : json['phone'],
         'address': json['address'] == null ? undefined : CustomerAddressRequestFromJSON(json['address']),
         'tax': json['tax'] == null ? undefined : UpdateCustomerRequestTaxFromJSON(json['tax']),
         'status': json['status'] == null ? undefined : json['status'],
         'type': json['type'] == null ? undefined : json['type'],
-        'business_details': json['business_details'] == null ? undefined : BusinessDetailsFromJSON(json['business_details']),
+        'business_details': json['business_details'] == null ? undefined : BusinessDetailsRequestFromJSON(json['business_details']),
         'configuration': json['configuration'] == null ? undefined : ModelConfigurationFromJSON(json['configuration']),
         'metadata': json['metadata'] === undefined ? undefined : json['metadata'] === null ? null : json['metadata'],
     };
@@ -178,7 +178,7 @@ export function UpdateCustomerRequestToJSONTyped(value?: UpdateCustomerRequest |
         'tax': UpdateCustomerRequestTaxToJSON(value['tax']),
         'status': value['status'],
         'type': value['type'],
-        'business_details': BusinessDetailsToJSON(value['business_details']),
+        'business_details': BusinessDetailsRequestToJSON(value['business_details']),
         'configuration': ModelConfigurationToJSON(value['configuration']),
         'metadata': value['metadata'],
     };

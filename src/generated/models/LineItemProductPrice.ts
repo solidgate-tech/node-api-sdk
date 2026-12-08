@@ -14,13 +14,13 @@
 
 import { mapValues } from '../runtime';
 /**
- * Line item with an existing product price.
+ * Line item with an existing product price for an active one-time product.
  * @export
  * @interface LineItemProductPrice
  */
 export interface LineItemProductPrice {
     /**
-     * Unique <a href="https://docs.solidgate.com/billing/manage-products/prices/" target="_blank">product price</a> identifier.
+     * Unique <a href="https://docs.solidgate.com/billing/manage-products/prices/" target="_blank">product price</a> identifier. The price must belong to an active one-time product.
      */
     product_price_id: string;
     /**

@@ -263,7 +263,7 @@ export class InvoicesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Creates a new <a href=\"https://docs.solidgate.com/billing/invoicing/invoicing-overview/\" target=\"_blank\">invoice</a>.
+     * Creates a new <a href=\"https://docs.solidgate.com/billing/invoicing/invoicing-overview/\" target=\"_blank\">invoice</a>. Line items accept only one-time products. To bill a recurring product, <a href=\"https://api-docs.solidgate.com/api/v2/subscriptions/create-subscription\">create a subscription</a> instead.
      * Create invoice
      */
     async createInvoiceRaw(requestParameters: CreateInvoiceOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InvoiceDomainModel>> {
@@ -274,7 +274,7 @@ export class InvoicesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Creates a new <a href=\"https://docs.solidgate.com/billing/invoicing/invoicing-overview/\" target=\"_blank\">invoice</a>.
+     * Creates a new <a href=\"https://docs.solidgate.com/billing/invoicing/invoicing-overview/\" target=\"_blank\">invoice</a>. Line items accept only one-time products. To bill a recurring product, <a href=\"https://api-docs.solidgate.com/api/v2/subscriptions/create-subscription\">create a subscription</a> instead.
      * Create invoice
      */
     async createInvoice(createInvoiceRequest: CreateInvoiceRequest, idempotencyKey?: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InvoiceDomainModel> {
@@ -676,7 +676,7 @@ export class InvoicesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Updates specified fields of a draft <a href=\"https://docs.solidgate.com/billing/invoicing/invoicing-overview/\" target=\"_blank\">invoice</a>.
+     * Updates specified fields of a draft <a href=\"https://docs.solidgate.com/billing/invoicing/invoicing-overview/\" target=\"_blank\">invoice</a>. Line items accept only one-time products. To bill a recurring product, <a href=\"https://api-docs.solidgate.com/api/v2/subscriptions/create-subscription\">create a subscription</a> instead.
      * Update invoice
      */
     async updateInvoiceRaw(requestParameters: UpdateInvoiceOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InvoiceDomainModel>> {
@@ -687,7 +687,7 @@ export class InvoicesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Updates specified fields of a draft <a href=\"https://docs.solidgate.com/billing/invoicing/invoicing-overview/\" target=\"_blank\">invoice</a>.
+     * Updates specified fields of a draft <a href=\"https://docs.solidgate.com/billing/invoicing/invoicing-overview/\" target=\"_blank\">invoice</a>. Line items accept only one-time products. To bill a recurring product, <a href=\"https://api-docs.solidgate.com/api/v2/subscriptions/create-subscription\">create a subscription</a> instead.
      * Update invoice
      */
     async updateInvoice(updateInvoiceRequest: UpdateInvoiceRequest, idempotencyKey?: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InvoiceDomainModel> {

@@ -13,27 +13,27 @@
  */
 
 import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
-import type { Now1 } from './Now1';
+import type { Now } from './Now';
 import {
-    instanceOfNow1,
-    Now1FromJSON,
-    Now1FromJSONTyped,
-    Now1ToJSON,
-} from './Now1';
-import type { SpecificDate2 } from './SpecificDate2';
+    instanceOfNow,
+    NowFromJSON,
+    NowFromJSONTyped,
+    NowToJSON,
+} from './Now';
+import type { SpecificDate1 } from './SpecificDate1';
 import {
-    instanceOfSpecificDate2,
-    SpecificDate2FromJSON,
-    SpecificDate2FromJSONTyped,
-    SpecificDate2ToJSON,
-} from './SpecificDate2';
+    instanceOfSpecificDate1,
+    SpecificDate1FromJSON,
+    SpecificDate1FromJSONTyped,
+    SpecificDate1ToJSON,
+} from './SpecificDate1';
 
 /**
  * @type UpdateSubscriptionRequestTrialEndUpdate
  * Changes to apply to the trial end date.
  * @export
  */
-export type UpdateSubscriptionRequestTrialEndUpdate = Now1 | SpecificDate2;
+export type UpdateSubscriptionRequestTrialEndUpdate = Now | SpecificDate1;
 
 export function UpdateSubscriptionRequestTrialEndUpdateFromJSON(json: any): UpdateSubscriptionRequestTrialEndUpdate {
     return UpdateSubscriptionRequestTrialEndUpdateFromJSONTyped(json, false);
@@ -46,11 +46,11 @@ export function UpdateSubscriptionRequestTrialEndUpdateFromJSONTyped(json: any, 
     if (typeof json !== 'object') {
         return json;
     }
-    if (instanceOfNow1(json)) {
-        return Now1FromJSONTyped(json, true);
+    if (instanceOfNow(json)) {
+        return NowFromJSONTyped(json, true);
     }
-    if (instanceOfSpecificDate2(json)) {
-        return SpecificDate2FromJSONTyped(json, true);
+    if (instanceOfSpecificDate1(json)) {
+        return SpecificDate1FromJSONTyped(json, true);
     }
     return json;
 }
@@ -66,11 +66,11 @@ export function UpdateSubscriptionRequestTrialEndUpdateToJSONTyped(value?: Updat
     if (typeof value !== 'object') {
         return value;
     }
-    if (instanceOfNow1(value)) {
-        return Now1ToJSON(value as Now1);
+    if (instanceOfNow(value)) {
+        return NowToJSON(value as Now);
     }
-    if (instanceOfSpecificDate2(value)) {
-        return SpecificDate2ToJSON(value as SpecificDate2);
+    if (instanceOfSpecificDate1(value)) {
+        return SpecificDate1ToJSON(value as SpecificDate1);
     }
     return value;
 }

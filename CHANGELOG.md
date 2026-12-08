@@ -2,6 +2,92 @@
 
 All notable changes to this package are documented in this file.
 
+## [0.4.0] - 2026-12-08
+
+- **Breaking:** [`POST /customers/update`](https://api-docs.solidgate.com/api/v2/customers/update-customer):
+  - **Breaking:** Added the pattern `^\+[1-9][0-9]{1,14}$` to the request property `phone`.
+- **Breaking:** [`POST /subscriptions/update`](https://api-docs.solidgate.com/api/v2/subscriptions/update-subscription):
+  - **Breaking:** The `description` request property's minLength was set to `1`.
+- [`POST /customers/create`](https://api-docs.solidgate.com/api/v2/customers/create-customer):
+  - Added `subschema #1, subschema #2` to the request body `allOf` list.
+  - Removed `subschema #1, subschema #2` from the request body `allOf` list.
+- [`POST /antifraud-lists/create`](https://api-docs.solidgate.com/api/v2/antifraud-lists/create-antifraud-list):
+  - Removed `subschema #1, subschema #2` from the `name` request property `allOf` list.
+  - Removed the pattern `\S` from the request property `name`.
+- [`POST /antifraud-lists/create-item`](https://api-docs.solidgate.com/api/v2/antifraud-lists/create-item-antifraud-list):
+  - Removed `subschema #1, subschema #2` from the `description` request property `allOf` list.
+  - Removed the pattern `\S` from the request property `description`.
+- [`POST /antifraud-lists/update`](https://api-docs.solidgate.com/api/v2/antifraud-lists/update-antifraud-list):
+  - Removed `subschema #1, subschema #2` from the `name` request property `allOf` list.
+  - Removed the pattern `\S` from the request property `name`.
+- [`POST /api-keys/create`](https://api-docs.solidgate.com/api/v2/api-keys/create-api-key):
+  - Removed `subschema #1, subschema #2` from the `description` request property `allOf` list.
+  - Removed `subschema #1, subschema #2` from the `name` request property `allOf` list.
+  - Removed the pattern `\S` from the request property `description`.
+  - Removed the pattern `\S` from the request property `name`.
+- New [`POST /customers/search`](https://api-docs.solidgate.com/api/v2/customers/search-customers): Search customers.
+- [`POST /invoices/create`](https://api-docs.solidgate.com/api/v2/invoices/create-invoice):
+  - Added the new optional request property `metadata`.
+  - Removed `subschema #1, subschema #2` from the `line_items/items/oneOf[subschema #1: Product price]/description` request property `allOf` list.
+  - Removed `subschema #1, subschema #2` from the `line_items/items/oneOf[subschema #2: Custom price]/description` request property `allOf` list.
+  - Removed the pattern `\S` from the request property `line_items/items/oneOf[subschema #1: Product price]/description`.
+  - Removed the pattern `\S` from the request property `line_items/items/oneOf[subschema #2: Custom price]/description`.
+  - Added the optional property `metadata` to the response with the `200` status.
+- [`POST /invoices/finalize`](https://api-docs.solidgate.com/api/v2/invoices/finalize-invoice):
+  - Added the optional property `metadata` to the response with the `200` status.
+- [`POST /invoices/get`](https://api-docs.solidgate.com/api/v2/invoices/get-invoice):
+  - Added the optional property `metadata` to the response with the `200` status.
+- [`POST /invoices/list`](https://api-docs.solidgate.com/api/v2/invoices/list-invoices):
+  - Added the optional property `allOf[subschema #1]/items/items/metadata` to the response with the `200` status.
+- [`POST /invoices/search`](https://api-docs.solidgate.com/api/v2/invoices/search-invoices):
+  - Added the optional property `allOf[subschema #1]/items/items/metadata` to the response with the `200` status.
+- [`POST /invoices/update`](https://api-docs.solidgate.com/api/v2/invoices/update-invoice):
+  - Added the new optional request property `metadata`.
+  - Removed `subschema #1, subschema #2` from the `line_items/items/oneOf[subschema #1: Product price]/description` request property `allOf` list.
+  - Removed `subschema #1, subschema #2` from the `line_items/items/oneOf[subschema #2: Custom price]/description` request property `allOf` list.
+  - Removed the pattern `\S` from the request property `line_items/items/oneOf[subschema #1: Product price]/description`.
+  - Removed the pattern `\S` from the request property `line_items/items/oneOf[subschema #2: Custom price]/description`.
+  - Added the optional property `metadata` to the response with the `200` status.
+- [`POST /invoices/void`](https://api-docs.solidgate.com/api/v2/invoices/void-invoice):
+  - Added the optional property `metadata` to the response with the `200` status.
+- [`POST /subscriptions/create`](https://api-docs.solidgate.com/api/v2/subscriptions/create-subscription):
+  - Removed `subschema #1, subschema #2` from the `description` request property `allOf` list.
+  - Removed the pattern `\S` from the request property `description`.
+- [`POST /webhooks/create`](https://api-docs.solidgate.com/api/v2/webhooks/create-webhook):
+  - Removed `subschema #1, subschema #2` from the `description` request property `allOf` list.
+  - Removed `subschema #1, subschema #2` from the `name` request property `allOf` list.
+  - Removed the pattern `\S` from the request property `description`.
+  - Removed the pattern `\S` from the request property `name`.
+- [`POST /webhooks/update`](https://api-docs.solidgate.com/api/v2/webhooks/update-webhook):
+  - Removed `subschema #1, subschema #2` from the `description` request property `allOf` list.
+  - Removed `subschema #1, subschema #2` from the `name` request property `allOf` list.
+  - Removed the pattern `\S` from the request property `description`.
+  - Removed the pattern `\S` from the request property `name`.
+- `POST webhook:FraudAlertReceived`:
+  - The `allOf[subschema #2]/data/fraud_alert/merchant_order_id` request property's maxLength was increased from `100` to `255`.
+- `POST webhook:InvoiceCreated`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/metadata`.
+- `POST webhook:InvoiceDeleted`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/metadata`.
+- `POST webhook:InvoiceDunningStarted`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/metadata`.
+- `POST webhook:InvoiceFinalizationFailed`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/metadata`.
+- `POST webhook:InvoiceFinalized`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/metadata`.
+- `POST webhook:InvoicePaid`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/metadata`.
+- `POST webhook:InvoicePaymentFailed`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/metadata`.
+- `POST webhook:InvoiceUnpaid`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/metadata`.
+- `POST webhook:InvoiceUpdated`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/metadata`.
+- `POST webhook:InvoiceVoided`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/metadata`.
+- `POST webhook:PreventionAlertReceived`:
+  - The `allOf[subschema #2]/data/prevention_alert/merchant_order_id` request property's maxLength was increased from `100` to `255`.
+
 ## [0.3.0] - 2026-11-30
 
 - **Breaking:** [`POST /customers/update`](https://api-docs.solidgate.com/api/v2/customers/update-customer):

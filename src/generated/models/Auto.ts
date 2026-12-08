@@ -22,7 +22,7 @@ export interface Auto {
     /**
      * Validates the tax registration through VIES. Validation runs asynchronously. Supported only for EU member states and Northern Ireland.
      */
-    mode?: AutoModeEnum;
+    mode: AutoModeEnum;
 }
 
 
@@ -39,6 +39,9 @@ export type AutoModeEnum = typeof AutoModeEnum[keyof typeof AutoModeEnum];
  * Check if a given object implements the Auto interface.
  */
 export function instanceOfAuto(value: object): value is Auto {
+    if (!('mode' in value) || value['mode'] === undefined) return false;
+    if (value['mode'] !== 'AUTO') return false;
+    
     return true;
 }
 
@@ -53,7 +56,7 @@ export function AutoFromJSONTyped(json: any, ignoreDiscriminator: boolean): Auto
     return {
         ...json,
         
-        'mode': json['mode'] == null ? undefined : json['mode'],
+        'mode': json['mode'],
     };
 }
 

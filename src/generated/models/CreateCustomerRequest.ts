@@ -20,13 +20,13 @@ import {
     CreateCustomerRequestAllOfTaxToJSON,
     CreateCustomerRequestAllOfTaxToJSONTyped,
 } from './CreateCustomerRequestAllOfTax';
-import type { BusinessDetails } from './BusinessDetails';
+import type { BusinessDetailsRequest } from './BusinessDetailsRequest';
 import {
-    BusinessDetailsFromJSON,
-    BusinessDetailsFromJSONTyped,
-    BusinessDetailsToJSON,
-    BusinessDetailsToJSONTyped,
-} from './BusinessDetails';
+    BusinessDetailsRequestFromJSON,
+    BusinessDetailsRequestFromJSONTyped,
+    BusinessDetailsRequestToJSON,
+    BusinessDetailsRequestToJSONTyped,
+} from './BusinessDetailsRequest';
 import type { CustomerAddressRequest } from './CustomerAddressRequest';
 import {
     CustomerAddressRequestFromJSON,
@@ -87,11 +87,11 @@ export interface CreateCustomerRequest {
     /**
      * Customer type.
      */
-    type: CreateCustomerRequestTypeEnum;
+    type?: CreateCustomerRequestTypeEnum;
     /**
      * 
      */
-    business_details?: BusinessDetails;
+    business_details?: BusinessDetailsRequest;
 }
 
 
@@ -99,6 +99,7 @@ export interface CreateCustomerRequest {
  * @export
  */
 export const CreateCustomerRequestTypeEnum = {
+    Individual: 'INDIVIDUAL',
     Business: 'BUSINESS',
 } as const;
 export type CreateCustomerRequestTypeEnum = typeof CreateCustomerRequestTypeEnum[keyof typeof CreateCustomerRequestTypeEnum];
@@ -109,9 +110,6 @@ export type CreateCustomerRequestTypeEnum = typeof CreateCustomerRequestTypeEnum
  */
 export function instanceOfCreateCustomerRequest(value: object): value is CreateCustomerRequest {
     if (!('email' in value) || value['email'] === undefined) return false;
-    if (!('type' in value) || value['type'] === undefined) return false;
-    if (value['type'] !== 'BUSINESS') return false;
-    
     return true;
 }
 
@@ -135,8 +133,8 @@ export function CreateCustomerRequestFromJSONTyped(json: any, ignoreDiscriminato
         'tax': json['tax'] == null ? undefined : CreateCustomerRequestAllOfTaxFromJSON(json['tax']),
         'configuration': json['configuration'] == null ? undefined : CreateCustomerRequestAllOfConfigurationFromJSON(json['configuration']),
         'metadata': json['metadata'] == null ? undefined : json['metadata'],
-        'type': json['type'],
-        'business_details': json['business_details'] == null ? undefined : BusinessDetailsFromJSON(json['business_details']),
+        'type': json['type'] == null ? undefined : json['type'],
+        'business_details': json['business_details'] == null ? undefined : BusinessDetailsRequestFromJSON(json['business_details']),
     };
 }
 
@@ -161,7 +159,7 @@ export function CreateCustomerRequestToJSONTyped(value?: CreateCustomerRequest |
         'configuration': CreateCustomerRequestAllOfConfigurationToJSON(value['configuration']),
         'metadata': value['metadata'],
         'type': value['type'],
-        'business_details': BusinessDetailsToJSON(value['business_details']),
+        'business_details': BusinessDetailsRequestToJSON(value['business_details']),
     };
 }
 

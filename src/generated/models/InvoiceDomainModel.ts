@@ -119,6 +119,10 @@ export interface InvoiceDomainModel {
      */
     merchant_reference?: string;
     /**
+     * Set of key-value pairs attached to the invoice.
+     */
+    metadata?: { [key: string]: string; };
+    /**
      * URL to download the invoice PDF.
      */
     pdf_url?: string;
@@ -193,6 +197,7 @@ export function InvoiceDomainModelFromJSONTyped(json: any, ignoreDiscriminator: 
         'discounts': json['discounts'] == null ? undefined : ((json['discounts'] as Array<any>).map(DiscountDetailsModelFromJSON)),
         'notes': json['notes'] == null ? undefined : json['notes'],
         'merchant_reference': json['merchant_reference'] == null ? undefined : json['merchant_reference'],
+        'metadata': json['metadata'] == null ? undefined : json['metadata'],
         'pdf_url': json['pdf_url'] == null ? undefined : json['pdf_url'],
     };
 }
@@ -224,6 +229,7 @@ export function InvoiceDomainModelToJSONTyped(value?: InvoiceDomainModel | null,
         'discounts': value['discounts'] == null ? undefined : ((value['discounts'] as Array<any>).map(DiscountDetailsModelToJSON)),
         'notes': value['notes'],
         'merchant_reference': value['merchant_reference'],
+        'metadata': value['metadata'],
         'pdf_url': value['pdf_url'],
     };
 }

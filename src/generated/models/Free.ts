@@ -30,11 +30,11 @@ export interface Free {
     /**
      * 
      */
-    period_config?: TrialPeriodConfigModel;
+    period_config: TrialPeriodConfigModel;
     /**
      * Trial type. No charge applies during the trial.
      */
-    type?: FreeTypeEnum;
+    type: FreeTypeEnum;
     /**
      * Authorization amount in minor units used to verify the payment instrument without charging the customer.
      */
@@ -55,6 +55,10 @@ export type FreeTypeEnum = typeof FreeTypeEnum[keyof typeof FreeTypeEnum];
  * Check if a given object implements the Free interface.
  */
 export function instanceOfFree(value: object): value is Free {
+    if (!('period_config' in value) || value['period_config'] === undefined) return false;
+    if (!('type' in value) || value['type'] === undefined) return false;
+    if (value['type'] !== 'FREE') return false;
+    
     return true;
 }
 
@@ -69,8 +73,8 @@ export function FreeFromJSONTyped(json: any, ignoreDiscriminator: boolean): Free
     return {
         ...json,
         
-        'period_config': json['period_config'] == null ? undefined : TrialPeriodConfigModelFromJSON(json['period_config']),
-        'type': json['type'] == null ? undefined : json['type'],
+        'period_config': TrialPeriodConfigModelFromJSON(json['period_config']),
+        'type': json['type'],
         'amount': json['amount'] == null ? undefined : json['amount'],
     };
 }

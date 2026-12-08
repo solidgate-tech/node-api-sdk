@@ -43,13 +43,17 @@ export interface CreateInvoiceRequest {
      */
     customer_id: string;
     /**
-     * Line items applied to the invoice.
+     * Line items applied to the invoice. Each line item must reference a one-time product. Recurring products are rejected with `PRODUCT_NOT_ONE_TIME`.
      */
     line_items: Array<LineItemRequest>;
     /**
      * Merchant-defined reference for the invoice.
      */
     merchant_reference?: string;
+    /**
+     * Set of key-value pairs attached to the invoice.
+     */
+    metadata?: { [key: string]: string; };
     /**
      * Discounts applied to the invoice using <a href="https://docs.solidgate.com/billing/manage-products/coupons/" target="_blank">coupons</a>.
      */
@@ -88,6 +92,7 @@ export function CreateInvoiceRequestFromJSONTyped(json: any, ignoreDiscriminator
         'customer_id': json['customer_id'],
         'line_items': ((json['line_items'] as Array<any>).map(LineItemRequestFromJSON)),
         'merchant_reference': json['merchant_reference'] == null ? undefined : json['merchant_reference'],
+        'metadata': json['metadata'] == null ? undefined : json['metadata'],
         'discounts': json['discounts'] == null ? undefined : ((json['discounts'] as Array<any>).map(CreateInvoiceRequestDiscountsInnerFromJSON)),
         'due_at': json['due_at'] == null ? undefined : (parseDateTime(json['due_at'])),
         'notes': json['notes'] == null ? undefined : json['notes'],
@@ -109,6 +114,7 @@ export function CreateInvoiceRequestToJSONTyped(value?: CreateInvoiceRequest | n
         'customer_id': value['customer_id'],
         'line_items': ((value['line_items'] as Array<any>).map(LineItemRequestToJSON)),
         'merchant_reference': value['merchant_reference'],
+        'metadata': value['metadata'],
         'discounts': value['discounts'] == null ? undefined : ((value['discounts'] as Array<any>).map(CreateInvoiceRequestDiscountsInnerToJSON)),
         'due_at': value['due_at'] == null ? value['due_at'] : serializeDateTime(value['due_at']),
         'notes': value['notes'],

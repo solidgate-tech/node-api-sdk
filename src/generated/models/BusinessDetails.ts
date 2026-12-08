@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { BusinessDetailsLegalAddress } from './BusinessDetailsLegalAddress';
+import type { BusinessLegalAddress } from './BusinessLegalAddress';
 import {
-    BusinessDetailsLegalAddressFromJSON,
-    BusinessDetailsLegalAddressFromJSONTyped,
-    BusinessDetailsLegalAddressToJSON,
-    BusinessDetailsLegalAddressToJSONTyped,
-} from './BusinessDetailsLegalAddress';
+    BusinessLegalAddressFromJSON,
+    BusinessLegalAddressFromJSONTyped,
+    BusinessLegalAddressToJSON,
+    BusinessLegalAddressToJSONTyped,
+} from './BusinessLegalAddress';
 
 /**
  * Business-specific details for a customer profile.
@@ -34,7 +34,7 @@ export interface BusinessDetails {
     /**
      * 
      */
-    legal_address?: BusinessDetailsLegalAddress;
+    legal_address?: BusinessLegalAddress;
 }
 
 /**
@@ -56,7 +56,7 @@ export function BusinessDetailsFromJSONTyped(json: any, ignoreDiscriminator: boo
         ...json,
         
         'name': json['name'] == null ? undefined : json['name'],
-        'legal_address': json['legal_address'] == null ? undefined : BusinessDetailsLegalAddressFromJSON(json['legal_address']),
+        'legal_address': json['legal_address'] == null ? undefined : BusinessLegalAddressFromJSON(json['legal_address']),
     };
 }
 
@@ -72,7 +72,7 @@ export function BusinessDetailsToJSONTyped(value?: BusinessDetails | null, ignor
     return {
         
         'name': value['name'],
-        'legal_address': BusinessDetailsLegalAddressToJSON(value['legal_address']),
+        'legal_address': BusinessLegalAddressToJSON(value['legal_address']),
     };
 }
 

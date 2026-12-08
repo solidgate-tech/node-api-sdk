@@ -36,17 +36,17 @@ import {
 } from './AddressWithoutPostalCode';
 
 /**
- * @type BusinessDetailsLegalAddress
+ * @type BusinessLegalAddress
  * Registered legal address of the business. `postal_code` is required unless the country has no postal codes, and `state` is required in countries with states. Each option below lists its countries.
  * @export
  */
-export type BusinessDetailsLegalAddress = Address | AddressWithState | AddressWithoutPostalCode;
+export type BusinessLegalAddress = Address | AddressWithState | AddressWithoutPostalCode;
 
-export function BusinessDetailsLegalAddressFromJSON(json: any): BusinessDetailsLegalAddress {
-    return BusinessDetailsLegalAddressFromJSONTyped(json, false);
+export function BusinessLegalAddressFromJSON(json: any): BusinessLegalAddress {
+    return BusinessLegalAddressFromJSONTyped(json, false);
 }
 
-export function BusinessDetailsLegalAddressFromJSONTyped(json: any, ignoreDiscriminator: boolean): BusinessDetailsLegalAddress {
+export function BusinessLegalAddressFromJSONTyped(json: any, ignoreDiscriminator: boolean): BusinessLegalAddress {
     if (json == null) {
         return json;
     }
@@ -65,11 +65,11 @@ export function BusinessDetailsLegalAddressFromJSONTyped(json: any, ignoreDiscri
     return json;
 }
 
-export function BusinessDetailsLegalAddressToJSON(json: any): any {
-    return BusinessDetailsLegalAddressToJSONTyped(json, false);
+export function BusinessLegalAddressToJSON(json: any): any {
+    return BusinessLegalAddressToJSONTyped(json, false);
 }
 
-export function BusinessDetailsLegalAddressToJSONTyped(value?: BusinessDetailsLegalAddress | null, ignoreDiscriminator: boolean = false): any {
+export function BusinessLegalAddressToJSONTyped(value?: BusinessLegalAddress | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

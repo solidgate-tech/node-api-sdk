@@ -19,13 +19,16 @@ TypeScript.
 ## Documentation
 
 - [API Reference](https://api-docs.solidgate.com/api/v2): every endpoint, field and error code
-- [Payment guide](https://docs.solidgate.com/): products and flows
+- [Payment guide](https://docs.solidgate.com/payments/integrate/resources/sdk/#api-v2-sdks): which SDK to use, what to prepare in
+  Hub, and products and flows
 - [Changelog](https://github.com/solidgate-tech/node-api-sdk/blob/master/CHANGELOG.md): what changed in each version
 
 ## Requirements
 
 - Node.js 22 or later
-- A secret API key from [Solidgate Hub](https://hub.solidgate.com/auth/sign-in): **Developers v2** → **API** → **Keys**
+- A secret API key from [Solidgate Hub](https://hub.solidgate.com/auth/sign-in): **Developers** → **API v2** → **API keys**
+  ([how to create one](https://docs.solidgate.com/payments/integrate/access-to-api/#retrieve-your-credentials)), sent as a
+  Bearer token ([authentication](https://api-docs.solidgate.com/api/v2/authentication))
 
 ## Installation
 
@@ -119,13 +122,29 @@ for await (const page of solidgate.customers.listCustomers({}).pages()) {
 ## Idempotency
 
 Endpoints that accept an `Idempotency-Key` header get one automatically, generated once and reused on every retry, so
-a retried write is never applied twice. Pass your own key to make a call safe to repeat later, e.g. after a restart:
+a retry gets the saved result of the first attempt instead of running the write again. Pass your own key to reuse it
+when you repeat a call later, e.g. after a restart. The API keeps the saved result for 24 hours after the first request
+and treats the same key as new after that.
 
 ```ts
 const invoice = await solidgate.invoices.createInvoice(params, { idempotencyKey: `order-${order.id}` });
 
 invoice.responseDetails.idempotency?.replayed; // true when the API returned the result of an earlier call
+invoice.responseDetails.idempotency?.expiresAt; // when the saved result expires
 ```
+
+Idempotency reduces duplicate writes but does not guarantee that a write runs exactly once. A retry with the same key
+can run the write again when the API could not save the key, or when the first request failed before its result was
+saved. Check whether a write took effect before you repeat it:
+
+- **No response** (`ConnectionError` or `TimeoutError`): the outcome is unknown. Check the resource state, and if you
+  repeat the call, use the same key.
+- **`not-stored`** in `responseDetails.idempotency?.status`: idempotency did not apply. Check the resource state before
+  you send the write again.
+- **Costly duplicates**: also set a business reference such as `merchant_reference` on invoices and subscriptions, and
+  look up records by it.
+
+Every case is listed in [idempotent requests](https://api-docs.solidgate.com/api/v2/idempotent-requests).
 
 Reusing a key with a different request body throws `Solidgate.IdempotencyKeyReusedError`.
 
@@ -135,7 +154,8 @@ Failed calls are retried up to `maxRetries` times (default `2`) with exponential
 
 - **Network errors**: reads and writes with an idempotency key are retried; a write without one only when the request
   never reached the API.
-- **`429 Too Many Requests`**: retried after the wait the API asks for (up to 60 seconds).
+- **`429 Too Many Requests`**: retried after the wait the API asks for (up to 60 seconds); see
+  [rate limits](https://api-docs.solidgate.com/api/v2/rate-limits).
 - **`5xx`**: reads only. A write may already have been applied, so it fails with the error instead.
 
 Set `maxRetries: 0` to turn retries off.
@@ -209,12 +229,13 @@ try {
 | `WebhookSignatureError`     | a webhook that does not verify (see [Webhooks](#webhooks))     |
 
 API errors extend `Solidgate.APIError`; all errors extend `Solidgate.SolidgateError`. The error codes are listed in the
-[API Reference](https://api-docs.solidgate.com/api/v2/get-started#error-handling).
+[API Reference](https://api-docs.solidgate.com/api/v2/errors).
 
 ## Webhooks
 
-`constructEvent` verifies the signature and returns the typed event. Pass the raw request body: a body that was parsed
-and serialized again no longer matches its signature.
+`constructEvent` verifies the [signature](https://api-docs.solidgate.com/api/v2/webhook-signatures) and returns the typed
+event. Pass the raw request body: a body that was parsed and serialized again no longer matches its signature. Set up
+the endpoint, its secret and the event types in Hub as described in the [webhooks guide](https://docs.solidgate.com/payments/integrate/webhooks/).
 
 ```ts
 import express from 'express';

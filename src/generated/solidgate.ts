@@ -54,6 +54,7 @@ export const PARAMS = {
         createCustomer: ['body', 'header:Idempotency-Key'],
         getCustomer: ['body'],
         listCustomers: ['body'],
+        searchCustomers: ['body'],
         updateCustomer: ['body', 'header:Idempotency-Key'],
     },
     financialInvoices: {
@@ -171,7 +172,8 @@ export namespace Solidgate {
     export import Balance = models.Balance;
     export import BillingPaymentMethodEnum = models.BillingPaymentMethodEnum;
     export import BusinessDetails = models.BusinessDetails;
-    export import BusinessDetailsLegalAddress = models.BusinessDetailsLegalAddress;
+    export import BusinessDetailsRequest = models.BusinessDetailsRequest;
+    export import BusinessLegalAddress = models.BusinessLegalAddress;
     export import CalendarDateFilterRangeValue = models.CalendarDateFilterRangeValue;
     export import CancelSubscription422Response = models.CancelSubscription422Response;
     export import CancelSubscription422ResponseCodeEnum = models.CancelSubscription422ResponseCodeEnum;
@@ -472,6 +474,13 @@ export namespace Solidgate {
     export import Manual = models.Manual;
     export import ManualModeEnum = models.ManualModeEnum;
     export import ManualStatusEnum = models.ManualStatusEnum;
+    export import MetadataFilterEq = models.MetadataFilterEq;
+    export import MetadataFilterEqOperatorEnum = models.MetadataFilterEqOperatorEnum;
+    export import MetadataFilterExists = models.MetadataFilterExists;
+    export import MetadataFilterExistsOperatorEnum = models.MetadataFilterExistsOperatorEnum;
+    export import MetadataFilterStartsWith = models.MetadataFilterStartsWith;
+    export import MetadataFilterStartsWithOperatorEnum = models.MetadataFilterStartsWithOperatorEnum;
+    export import MetadataFilterValue = models.MetadataFilterValue;
     export import ModelConfiguration = models.ModelConfiguration;
     export import MonthlyStatementDomainModel = models.MonthlyStatementDomainModel;
     export import MonthlyStatementFileModel = models.MonthlyStatementFileModel;
@@ -482,8 +491,6 @@ export namespace Solidgate {
     export import NotFoundErrorResponseCodeEnum = models.NotFoundErrorResponseCodeEnum;
     export import Now = models.Now;
     export import NowModeEnum = models.NowModeEnum;
-    export import Now1 = models.Now1;
-    export import Now1ModeEnum = models.Now1ModeEnum;
     export import PaginationInfo = models.PaginationInfo;
     export import PaginationInfoPagination = models.PaginationInfoPagination;
     export import Paid = models.Paid;
@@ -593,6 +600,15 @@ export namespace Solidgate {
     export import RoutingConfigVersionPublishedEventModel = models.RoutingConfigVersionPublishedEventModel;
     export import RoutingConfigVersionPublishedEventModelEventTypeEnum = models.RoutingConfigVersionPublishedEventModelEventTypeEnum;
     export import RoutingConfigVersionPublishedEventModelData = models.RoutingConfigVersionPublishedEventModelData;
+    export import SearchCustomersRequest = models.SearchCustomersRequest;
+    export import SearchCustomersRequestAllOfFilters = models.SearchCustomersRequestAllOfFilters;
+    export import SearchCustomersRequestAllOfFiltersMerchantReference = models.SearchCustomersRequestAllOfFiltersMerchantReference;
+    export import SearchCustomersRequestAllOfFiltersMerchantReferenceOperatorEnum = models.SearchCustomersRequestAllOfFiltersMerchantReferenceOperatorEnum;
+    export import SearchCustomersRequestAllOfFiltersStatus = models.SearchCustomersRequestAllOfFiltersStatus;
+    export import SearchCustomersRequestAllOfFiltersStatusOperatorEnum = models.SearchCustomersRequestAllOfFiltersStatusOperatorEnum;
+    export import SearchCustomersRequestAllOfFiltersType = models.SearchCustomersRequestAllOfFiltersType;
+    export import SearchCustomersRequestAllOfFiltersTypeOperatorEnum = models.SearchCustomersRequestAllOfFiltersTypeOperatorEnum;
+    export import SearchCustomersResponse = models.SearchCustomersResponse;
     export import SearchInvoicesRequest = models.SearchInvoicesRequest;
     export import SearchInvoicesRequestAllOfFilters = models.SearchInvoicesRequestAllOfFilters;
     export import SearchInvoicesRequestAllOfFiltersStatus = models.SearchInvoicesRequestAllOfFiltersStatus;
@@ -618,8 +634,6 @@ export namespace Solidgate {
     export import SpecificDateModeEnum = models.SpecificDateModeEnum;
     export import SpecificDate1 = models.SpecificDate1;
     export import SpecificDate1ModeEnum = models.SpecificDate1ModeEnum;
-    export import SpecificDate2 = models.SpecificDate2;
-    export import SpecificDate2ModeEnum = models.SpecificDate2ModeEnum;
     export import StateCountryCodes = models.StateCountryCodes;
     export import StateErrorResponse = models.StateErrorResponse;
     export import StepModel = models.StepModel;

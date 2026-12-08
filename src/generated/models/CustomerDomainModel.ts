@@ -138,6 +138,7 @@ export type CustomerDomainModelStatusEnum = typeof CustomerDomainModelStatusEnum
  * @export
  */
 export const CustomerDomainModelTypeEnum = {
+    Individual: 'INDIVIDUAL',
     Business: 'BUSINESS',
 } as const;
 export type CustomerDomainModelTypeEnum = typeof CustomerDomainModelTypeEnum[keyof typeof CustomerDomainModelTypeEnum];
@@ -154,8 +155,6 @@ export function instanceOfCustomerDomainModel(value: object): value is CustomerD
     if (!('created_at' in value) || value['created_at'] === undefined) return false;
     if (!('updated_at' in value) || value['updated_at'] === undefined) return false;
     if (!('type' in value) || value['type'] === undefined) return false;
-    if (value['type'] !== 'BUSINESS') return false;
-    
     return true;
 }
 

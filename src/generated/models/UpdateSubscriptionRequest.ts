@@ -67,7 +67,7 @@ export interface UpdateSubscriptionRequest {
     /**
      * Additional description for the subscription.
      */
-    description?: string | null;
+    description?: string;
     /**
      * Set of key-value pairs attached to the subscription.
      */
@@ -109,7 +109,7 @@ export function UpdateSubscriptionRequestFromJSONTyped(json: any, ignoreDiscrimi
         'id': json['id'],
         'application': json['application'] == null ? undefined : UpdateSubscriptionRequestApplicationFromJSON(json['application']),
         'payment_instrument_id': json['payment_instrument_id'] == null ? undefined : json['payment_instrument_id'],
-        'description': json['description'] === undefined ? undefined : json['description'] === null ? null : json['description'],
+        'description': json['description'] == null ? undefined : json['description'],
         'metadata': json['metadata'] === undefined ? undefined : json['metadata'] === null ? null : json['metadata'],
         'discounts': json['discounts'] === undefined ? undefined : json['discounts'] === null ? null : ((json['discounts'] as Array<any>).map(CreateInvoiceRequestDiscountsInnerFromJSON)),
         'trial_end_update': json['trial_end_update'] == null ? undefined : UpdateSubscriptionRequestTrialEndUpdateFromJSON(json['trial_end_update']),
