@@ -19,8 +19,8 @@ TypeScript.
 ## Documentation
 
 - [API Reference](https://api-docs.solidgate.com/api/v2): every endpoint, field and error code
-- [Payment guide](https://docs.solidgate.com/payments/integrate/resources/sdk/#api-v2-sdks): which SDK to use, what to prepare in
-  Hub, and products and flows
+- [Payment guide](https://docs.solidgate.com/payments/integrate/resources/sdk/node.js-sdk/): what the SDK handles and
+  what to prepare in Hub
 - [Changelog](https://github.com/solidgate-tech/node-api-sdk/blob/master/CHANGELOG.md): what changed in each version
 
 ## Requirements

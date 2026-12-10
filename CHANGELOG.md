@@ -2,6 +2,11 @@
 
 All notable changes to this package are documented in this file.
 
+## [0.4.1] - 2026-12-10
+
+- [`POST /invoices/finalize`](https://api-docs.solidgate.com/api/v2/invoices/finalize-invoice):
+  - Added the new `TAX_CALCULATION_FAILED` enum value to `code`.
+
 ## [0.4.0] - 2026-12-08
 
 - **Breaking:** [`POST /customers/update`](https://api-docs.solidgate.com/api/v2/customers/update-customer):

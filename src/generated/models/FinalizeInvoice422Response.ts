@@ -47,6 +47,7 @@ export const FinalizeInvoice422ResponseCodeEnum = {
     MissingPostalCode: 'MISSING_POSTAL_CODE',
     InvoiceOverdue: 'INVOICE_OVERDUE',
     MissingCustomerIpAddress: 'MISSING_CUSTOMER_IP_ADDRESS',
+    TaxCalculationFailed: 'TAX_CALCULATION_FAILED',
     IdempotencyKeyReused: 'IDEMPOTENCY_KEY_REUSED',
 } as const;
 export type FinalizeInvoice422ResponseCodeEnum = typeof FinalizeInvoice422ResponseCodeEnum[keyof typeof FinalizeInvoice422ResponseCodeEnum] | (string & {});
