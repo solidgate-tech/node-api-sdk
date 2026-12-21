@@ -58,6 +58,7 @@ export interface ListCustomersRequestAllOfFilters {
     status?: ListCustomersRequestAllOfFiltersStatus;
     /**
      * 
+     * @deprecated
      */
     email?: ListCustomersRequestAllOfFiltersEmail;
     /**

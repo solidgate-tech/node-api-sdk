@@ -114,6 +114,7 @@ export const PaymentInstrumentDomainModelRevocationReasonEnum = {
     MerchantInitiated: 'MERCHANT_INITIATED',
     SystemInitiated: 'SYSTEM_INITIATED',
     TokenRevoked: 'TOKEN_REVOKED',
+    CustomerInitiated: 'CUSTOMER_INITIATED',
 } as const;
 export type PaymentInstrumentDomainModelRevocationReasonEnum = typeof PaymentInstrumentDomainModelRevocationReasonEnum[keyof typeof PaymentInstrumentDomainModelRevocationReasonEnum] | (string & {});
 

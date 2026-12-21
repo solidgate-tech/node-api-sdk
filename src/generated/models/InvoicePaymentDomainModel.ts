@@ -28,7 +28,7 @@ import {
  */
 export interface InvoicePaymentDomainModel {
     /**
-     * Unique payment identifier.
+     * Unique invoice payment identifier.
      */
     id: string;
     /**
@@ -59,7 +59,7 @@ export interface InvoicePaymentDomainModel {
      */
     updated_at: Date;
     /**
-     * Identifier of the payment that charged this invoice payment, distinct from `id`.
+     * Identifier of the payment behind this invoice payment, distinct from `id`.
      */
     payment_id?: string;
     /**

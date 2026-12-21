@@ -36,9 +36,14 @@ export interface CardDetails {
      */
     type: string;
     /**
-     * Issuing bank name.
+     * Deprecated, use `issuer_name` instead. Name of the card issuer.
+     * @deprecated
      */
     bank: string;
+    /**
+     * Name of the card issuer.
+     */
+    issuer_name: string;
     /**
      * Card expiration month in MM format.
      */
@@ -58,6 +63,7 @@ export function instanceOfCardDetails(value: object): value is CardDetails {
     if (!('brand' in value) || value['brand'] === undefined) return false;
     if (!('type' in value) || value['type'] === undefined) return false;
     if (!('bank' in value) || value['bank'] === undefined) return false;
+    if (!('issuer_name' in value) || value['issuer_name'] === undefined) return false;
     if (!('expiry_month' in value) || value['expiry_month'] === undefined) return false;
     if (!('expiry_year' in value) || value['expiry_year'] === undefined) return false;
     return true;
@@ -79,6 +85,7 @@ export function CardDetailsFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'brand': json['brand'],
         'type': json['type'],
         'bank': json['bank'],
+        'issuer_name': json['issuer_name'],
         'expiry_month': json['expiry_month'],
         'expiry_year': json['expiry_year'],
     };
@@ -100,6 +107,7 @@ export function CardDetailsToJSONTyped(value?: CardDetails | null, ignoreDiscrim
         'brand': value['brand'],
         'type': value['type'],
         'bank': value['bank'],
+        'issuer_name': value['issuer_name'],
         'expiry_month': value['expiry_month'],
         'expiry_year': value['expiry_year'],
     };

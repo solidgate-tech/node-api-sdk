@@ -2,6 +2,41 @@
 
 All notable changes to this package are documented in this file.
 
+## [0.4.2] - 2026-12-21
+
+- [`POST /payment-instruments/get`](https://api-docs.solidgate.com/api/v2/payment-instruments/get-payment-instrument):
+  - Added the new `CUSTOMER_INITIATED` enum value to `revocation_reason`.
+- [`POST /payment-instruments/list`](https://api-docs.solidgate.com/api/v2/payment-instruments/list-payment-instruments):
+  - Added the new `CUSTOMER_INITIATED` enum value to `revocation_reason`.
+- [`POST /payment-instruments/revoke`](https://api-docs.solidgate.com/api/v2/payment-instruments/revoke-payment-instrument):
+  - Added the new `CUSTOMER_INITIATED` enum value to `revocation_reason`.
+- `POST webhook:PaymentInstrumentCreated`:
+  - Added the new `CUSTOMER_INITIATED` enum value to `revocation_reason`.
+- `POST webhook:PaymentInstrumentExpired`:
+  - Added the new `CUSTOMER_INITIATED` enum value to `revocation_reason`.
+- `POST webhook:PaymentInstrumentRevoked`:
+  - Added the new `CUSTOMER_INITIATED` enum value to `revocation_reason`.
+- [`POST /customers/list`](https://api-docs.solidgate.com/api/v2/customers/list-customers):
+  - Request property `allOf[subschema #1]/filters/email` deprecated.
+- `POST webhook:PaymentInstrumentCreated`:
+  - Added the new required request property `allOf[subschema #2]/data/payment_instrument/allOf[subschema #2]/oneOf[subschema #1: Card payment method]/card_details/issuer_name`.
+  - Request property `allOf[subschema #2]/data/payment_instrument/allOf[subschema #2]/oneOf[subschema #1: Card payment method]/card_details/bank` deprecated.
+- `POST webhook:PaymentInstrumentExpired`:
+  - Added the new required request property `allOf[subschema #2]/data/payment_instrument/allOf[subschema #2]/oneOf[subschema #1: Card payment method]/card_details/issuer_name`.
+  - Request property `allOf[subschema #2]/data/payment_instrument/allOf[subschema #2]/oneOf[subschema #1: Card payment method]/card_details/bank` deprecated.
+- `POST webhook:PaymentInstrumentRevoked`:
+  - Added the new required request property `allOf[subschema #2]/data/payment_instrument/allOf[subschema #2]/oneOf[subschema #1: Card payment method]/card_details/issuer_name`.
+  - Request property `allOf[subschema #2]/data/payment_instrument/allOf[subschema #2]/oneOf[subschema #1: Card payment method]/card_details/bank` deprecated.
+- [`POST /payment-instruments/get`](https://api-docs.solidgate.com/api/v2/payment-instruments/get-payment-instrument):
+  - Response property `allOf[subschema #2]/oneOf[subschema #1: Card payment method]/card_details/bank` deprecated.
+  - Added the required property `allOf[subschema #2]/oneOf[subschema #1: Card payment method]/card_details/issuer_name` to the response with the `200` status.
+- [`POST /payment-instruments/list`](https://api-docs.solidgate.com/api/v2/payment-instruments/list-payment-instruments):
+  - Response property `allOf[subschema #1]/items/items/allOf[subschema #2]/oneOf[subschema #1: Card payment method]/card_details/bank` deprecated.
+  - Added the required property `allOf[subschema #1]/items/items/allOf[subschema #2]/oneOf[subschema #1: Card payment method]/card_details/issuer_name` to the response with the `200` status.
+- [`POST /payment-instruments/revoke`](https://api-docs.solidgate.com/api/v2/payment-instruments/revoke-payment-instrument):
+  - Response property `allOf[subschema #2]/oneOf[subschema #1: Card payment method]/card_details/bank` deprecated.
+  - Added the required property `allOf[subschema #2]/oneOf[subschema #1: Card payment method]/card_details/issuer_name` to the response with the `200` status.
+
 ## [0.4.1] - 2026-12-10
 
 - [`POST /invoices/finalize`](https://api-docs.solidgate.com/api/v2/invoices/finalize-invoice):
