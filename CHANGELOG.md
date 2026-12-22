@@ -2,6 +2,62 @@
 
 All notable changes to this package are documented in this file.
 
+## [0.4.3] - 2026-12-22
+
+- New [`POST /invoice-payments/list`](https://api-docs.solidgate.com/api/v2/invoice-payments/list-invoice-payments): List invoice payments.
+- [`POST /invoices/create`](https://api-docs.solidgate.com/api/v2/invoices/create-invoice):
+  - Added the optional property `customer/business_details` to the response with the `200` status.
+  - Added the optional property `tax_calculation` to the response with the `200` status.
+- [`POST /invoices/finalize`](https://api-docs.solidgate.com/api/v2/invoices/finalize-invoice):
+  - Added the optional property `customer/business_details` to the response with the `200` status.
+  - Added the optional property `tax_calculation` to the response with the `200` status.
+- [`POST /invoices/get`](https://api-docs.solidgate.com/api/v2/invoices/get-invoice):
+  - Added the optional property `customer/business_details` to the response with the `200` status.
+  - Added the optional property `tax_calculation` to the response with the `200` status.
+- [`POST /invoices/list`](https://api-docs.solidgate.com/api/v2/invoices/list-invoices):
+  - Added the optional property `allOf[subschema #1]/items/items/customer/business_details` to the response with the `200` status.
+  - Added the optional property `allOf[subschema #1]/items/items/tax_calculation` to the response with the `200` status.
+- [`POST /invoices/search`](https://api-docs.solidgate.com/api/v2/invoices/search-invoices):
+  - Added the optional property `allOf[subschema #1]/items/items/customer/business_details` to the response with the `200` status.
+  - Added the optional property `allOf[subschema #1]/items/items/tax_calculation` to the response with the `200` status.
+- [`POST /invoices/update`](https://api-docs.solidgate.com/api/v2/invoices/update-invoice):
+  - Added the new optional request property `customer/business_details`.
+  - Added the optional property `customer/business_details` to the response with the `200` status.
+  - Added the optional property `tax_calculation` to the response with the `200` status.
+- [`POST /invoices/void`](https://api-docs.solidgate.com/api/v2/invoices/void-invoice):
+  - Added the optional property `customer/business_details` to the response with the `200` status.
+  - Added the optional property `tax_calculation` to the response with the `200` status.
+- `POST webhook:InvoiceCreated`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/customer/business_details`.
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/tax_calculation`.
+- `POST webhook:InvoiceDeleted`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/customer/business_details`.
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/tax_calculation`.
+- `POST webhook:InvoiceDunningStarted`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/customer/business_details`.
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/tax_calculation`.
+- `POST webhook:InvoiceFinalizationFailed`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/customer/business_details`.
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/tax_calculation`.
+- `POST webhook:InvoiceFinalized`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/customer/business_details`.
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/tax_calculation`.
+- `POST webhook:InvoicePaid`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/customer/business_details`.
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/tax_calculation`.
+- `POST webhook:InvoicePaymentFailed`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/customer/business_details`.
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/tax_calculation`.
+- `POST webhook:InvoiceUnpaid`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/customer/business_details`.
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/tax_calculation`.
+- `POST webhook:InvoiceUpdated`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/customer/business_details`.
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/tax_calculation`.
+- `POST webhook:InvoiceVoided`:
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/customer/business_details`.
+  - Added the new optional request property `allOf[subschema #2]/data/invoice/tax_calculation`.
+
 ## [0.4.2] - 2026-12-21
 
 - [`POST /payment-instruments/get`](https://api-docs.solidgate.com/api/v2/payment-instruments/get-payment-instrument):

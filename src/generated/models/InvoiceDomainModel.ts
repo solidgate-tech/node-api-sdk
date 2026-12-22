@@ -13,6 +13,13 @@
  */
 
 import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
+import type { InvoiceDomainModelTaxCalculation } from './InvoiceDomainModelTaxCalculation';
+import {
+    InvoiceDomainModelTaxCalculationFromJSON,
+    InvoiceDomainModelTaxCalculationFromJSONTyped,
+    InvoiceDomainModelTaxCalculationToJSON,
+    InvoiceDomainModelTaxCalculationToJSONTyped,
+} from './InvoiceDomainModelTaxCalculation';
 import type { LineItemModel } from './LineItemModel';
 import {
     LineItemModelFromJSON,
@@ -107,6 +114,10 @@ export interface InvoiceDomainModel {
      */
     amount_details: InvoiceAmountDetailsModel;
     /**
+     * 
+     */
+    tax_calculation?: InvoiceDomainModelTaxCalculation;
+    /**
      * Discounts applied to the invoice.
      */
     discounts?: Array<DiscountDetailsModel>;
@@ -194,6 +205,7 @@ export function InvoiceDomainModelFromJSONTyped(json: any, ignoreDiscriminator: 
         'billing_reason': json['billing_reason'] == null ? undefined : json['billing_reason'],
         'due_at': json['due_at'] == null ? undefined : (parseDateTime(json['due_at'])),
         'amount_details': InvoiceAmountDetailsModelFromJSON(json['amount_details']),
+        'tax_calculation': json['tax_calculation'] == null ? undefined : InvoiceDomainModelTaxCalculationFromJSON(json['tax_calculation']),
         'discounts': json['discounts'] == null ? undefined : ((json['discounts'] as Array<any>).map(DiscountDetailsModelFromJSON)),
         'notes': json['notes'] == null ? undefined : json['notes'],
         'merchant_reference': json['merchant_reference'] == null ? undefined : json['merchant_reference'],
@@ -226,6 +238,7 @@ export function InvoiceDomainModelToJSONTyped(value?: InvoiceDomainModel | null,
         'billing_reason': value['billing_reason'],
         'due_at': value['due_at'] == null ? value['due_at'] : serializeDateTime(value['due_at']),
         'amount_details': InvoiceAmountDetailsModelToJSON(value['amount_details']),
+        'tax_calculation': InvoiceDomainModelTaxCalculationToJSON(value['tax_calculation']),
         'discounts': value['discounts'] == null ? undefined : ((value['discounts'] as Array<any>).map(DiscountDetailsModelToJSON)),
         'notes': value['notes'],
         'merchant_reference': value['merchant_reference'],

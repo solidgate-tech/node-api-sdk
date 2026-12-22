@@ -1,6 +1,6 @@
 {
   "name": "@solidgate/node-api-sdk",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Solidgate Public API v2 client for Node.js",
   "keywords": [
     "solidgate",

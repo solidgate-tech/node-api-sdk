@@ -6,6 +6,7 @@ export * from './ChannelsApi';
 export * from './ConnectorAccountsApi';
 export * from './CustomersApi';
 export * from './FinancialInvoicesApi';
+export * from './InvoicePaymentsApi';
 export * from './InvoicesApi';
 export * from './LegalEntitiesApi';
 export * from './MonthlyStatementsApi';

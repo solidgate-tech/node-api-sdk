@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { UpdateInvoiceRequestCustomerBusinessDetails } from './UpdateInvoiceRequestCustomerBusinessDetails';
+import {
+    UpdateInvoiceRequestCustomerBusinessDetailsFromJSON,
+    UpdateInvoiceRequestCustomerBusinessDetailsFromJSONTyped,
+    UpdateInvoiceRequestCustomerBusinessDetailsToJSON,
+    UpdateInvoiceRequestCustomerBusinessDetailsToJSONTyped,
+} from './UpdateInvoiceRequestCustomerBusinessDetails';
 import type { CustomerAddressRequest } from './CustomerAddressRequest';
 import {
     CustomerAddressRequestFromJSON,
@@ -47,6 +54,10 @@ export interface UpdateInvoiceRequestCustomer {
      * 
      */
     address?: CustomerAddressRequest;
+    /**
+     * 
+     */
+    business_details?: UpdateInvoiceRequestCustomerBusinessDetails;
 }
 
 /**
@@ -73,6 +84,7 @@ export function UpdateInvoiceRequestCustomerFromJSONTyped(json: any, ignoreDiscr
         'last_name': json['last_name'] == null ? undefined : json['last_name'],
         'phone': json['phone'] == null ? undefined : json['phone'],
         'address': json['address'] == null ? undefined : CustomerAddressRequestFromJSON(json['address']),
+        'business_details': json['business_details'] == null ? undefined : UpdateInvoiceRequestCustomerBusinessDetailsFromJSON(json['business_details']),
     };
 }
 
@@ -92,6 +104,7 @@ export function UpdateInvoiceRequestCustomerToJSONTyped(value?: UpdateInvoiceReq
         'last_name': value['last_name'],
         'phone': value['phone'],
         'address': CustomerAddressRequestToJSON(value['address']),
+        'business_details': UpdateInvoiceRequestCustomerBusinessDetailsToJSON(value['business_details']),
     };
 }
 

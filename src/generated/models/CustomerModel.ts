@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { CustomerModelBusinessDetails } from './CustomerModelBusinessDetails';
+import {
+    CustomerModelBusinessDetailsFromJSON,
+    CustomerModelBusinessDetailsFromJSONTyped,
+    CustomerModelBusinessDetailsToJSON,
+    CustomerModelBusinessDetailsToJSONTyped,
+} from './CustomerModelBusinessDetails';
 import type { CustomerModelTax } from './CustomerModelTax';
 import {
     CustomerModelTaxFromJSON,
@@ -61,6 +68,10 @@ export interface CustomerModel {
     /**
      * 
      */
+    business_details?: CustomerModelBusinessDetails;
+    /**
+     * 
+     */
     tax: CustomerModelTax;
 }
 
@@ -90,6 +101,7 @@ export function CustomerModelFromJSONTyped(json: any, ignoreDiscriminator: boole
         'email': json['email'] == null ? undefined : json['email'],
         'phone': json['phone'] == null ? undefined : json['phone'],
         'address': json['address'] == null ? undefined : CustomerAddressFromJSON(json['address']),
+        'business_details': json['business_details'] == null ? undefined : CustomerModelBusinessDetailsFromJSON(json['business_details']),
         'tax': CustomerModelTaxFromJSON(json['tax']),
     };
 }
@@ -111,6 +123,7 @@ export function CustomerModelToJSONTyped(value?: CustomerModel | null, ignoreDis
         'email': value['email'],
         'phone': value['phone'],
         'address': CustomerAddressToJSON(value['address']),
+        'business_details': CustomerModelBusinessDetailsToJSON(value['business_details']),
         'tax': CustomerModelTaxToJSON(value['tax']),
     };
 }

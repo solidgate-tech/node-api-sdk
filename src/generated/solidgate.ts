@@ -13,6 +13,7 @@ export const RESOURCES = {
     connectorAccounts: apis.ConnectorAccountsApi,
     customers: apis.CustomersApi,
     financialInvoices: apis.FinancialInvoicesApi,
+    invoicePayments: apis.InvoicePaymentsApi,
     invoices: apis.InvoicesApi,
     legalEntities: apis.LegalEntitiesApi,
     monthlyStatements: apis.MonthlyStatementsApi,
@@ -60,6 +61,9 @@ export const PARAMS = {
     financialInvoices: {
         getFinancialInvoice: ['body'],
         listFinancialInvoices: ['body'],
+    },
+    invoicePayments: {
+        listInvoicePayments: ['body'],
     },
     invoices: {
         createInvoice: ['body', 'header:Idempotency-Key'],
@@ -129,6 +133,7 @@ export interface Solidgate {
     readonly connectorAccounts: Resource<apis.ConnectorAccountsApi>;
     readonly customers: Resource<apis.CustomersApi>;
     readonly financialInvoices: Resource<apis.FinancialInvoicesApi>;
+    readonly invoicePayments: Resource<apis.InvoicePaymentsApi>;
     readonly invoices: Resource<apis.InvoicesApi>;
     readonly legalEntities: Resource<apis.LegalEntitiesApi>;
     readonly monthlyStatements: Resource<apis.MonthlyStatementsApi>;
@@ -246,6 +251,7 @@ export namespace Solidgate {
     export import CustomerDomainModelAllOfTax = models.CustomerDomainModelAllOfTax;
     export import CustomerDomainModelAllOfTaxTaxabilityEnum = models.CustomerDomainModelAllOfTaxTaxabilityEnum;
     export import CustomerModel = models.CustomerModel;
+    export import CustomerModelBusinessDetails = models.CustomerModelBusinessDetails;
     export import CustomerModelTax = models.CustomerModelTax;
     export import CustomerModelTaxTaxabilityEnum = models.CustomerModelTaxTaxabilityEnum;
     export import CustomerUpdatedEventModel = models.CustomerUpdatedEventModel;
@@ -325,6 +331,9 @@ export namespace Solidgate {
     export import InvoiceDomainModel = models.InvoiceDomainModel;
     export import InvoiceDomainModelStatusEnum = models.InvoiceDomainModelStatusEnum;
     export import InvoiceDomainModelBillingReasonEnum = models.InvoiceDomainModelBillingReasonEnum;
+    export import InvoiceDomainModelTaxCalculation = models.InvoiceDomainModelTaxCalculation;
+    export import InvoiceDomainModelTaxCalculationStatusEnum = models.InvoiceDomainModelTaxCalculationStatusEnum;
+    export import InvoiceDomainModelTaxCalculationFailureReasonEnum = models.InvoiceDomainModelTaxCalculationFailureReasonEnum;
     export import InvoiceDunningStartedEventModel = models.InvoiceDunningStartedEventModel;
     export import InvoiceDunningStartedEventModelEventTypeEnum = models.InvoiceDunningStartedEventModelEventTypeEnum;
     export import InvoiceDunningStartedEventModelData = models.InvoiceDunningStartedEventModelData;
@@ -414,6 +423,13 @@ export namespace Solidgate {
     export import ListFinancialInvoicesRequestAllOfFiltersUploadedAt = models.ListFinancialInvoicesRequestAllOfFiltersUploadedAt;
     export import ListFinancialInvoicesRequestAllOfFiltersUploadedAtOperatorEnum = models.ListFinancialInvoicesRequestAllOfFiltersUploadedAtOperatorEnum;
     export import ListFinancialInvoicesResponse = models.ListFinancialInvoicesResponse;
+    export import ListInvoicePaymentsRequest = models.ListInvoicePaymentsRequest;
+    export import ListInvoicePaymentsRequestAllOfFilters = models.ListInvoicePaymentsRequestAllOfFilters;
+    export import ListInvoicePaymentsRequestAllOfFiltersInvoiceId = models.ListInvoicePaymentsRequestAllOfFiltersInvoiceId;
+    export import ListInvoicePaymentsRequestAllOfFiltersInvoiceIdOperatorEnum = models.ListInvoicePaymentsRequestAllOfFiltersInvoiceIdOperatorEnum;
+    export import ListInvoicePaymentsRequestAllOfFiltersPaymentId = models.ListInvoicePaymentsRequestAllOfFiltersPaymentId;
+    export import ListInvoicePaymentsRequestAllOfFiltersPaymentIdOperatorEnum = models.ListInvoicePaymentsRequestAllOfFiltersPaymentIdOperatorEnum;
+    export import ListInvoicePaymentsResponse = models.ListInvoicePaymentsResponse;
     export import ListInvoicesRequest = models.ListInvoicesRequest;
     export import ListInvoicesRequestAllOfFilters = models.ListInvoicesRequestAllOfFilters;
     export import ListInvoicesRequestAllOfFiltersCustomerId = models.ListInvoicesRequestAllOfFiltersCustomerId;
@@ -732,6 +748,7 @@ export namespace Solidgate {
     export import UpdateInvoice422ResponseCodeEnum = models.UpdateInvoice422ResponseCodeEnum;
     export import UpdateInvoiceRequest = models.UpdateInvoiceRequest;
     export import UpdateInvoiceRequestCustomer = models.UpdateInvoiceRequestCustomer;
+    export import UpdateInvoiceRequestCustomerBusinessDetails = models.UpdateInvoiceRequestCustomerBusinessDetails;
     export import UpdateSubscription422Response = models.UpdateSubscription422Response;
     export import UpdateSubscription422ResponseCodeEnum = models.UpdateSubscription422ResponseCodeEnum;
     export import UpdateSubscriptionRequest = models.UpdateSubscriptionRequest;
