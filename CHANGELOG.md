@@ -2,6 +2,11 @@
 
 All notable changes to this package are documented in this file.
 
+## [0.4.4] - 2026-12-23
+
+- **Breaking:** [`POST /api-keys/create`](https://api-docs.solidgate.com/api/v2/api-keys/create-api-key):
+  - **Breaking:** The `permissions/items/` request property's minLength was set to `1`.
+
 ## [0.4.3] - 2026-12-22
 
 - New [`POST /invoice-payments/list`](https://api-docs.solidgate.com/api/v2/invoice-payments/list-invoice-payments): List invoice payments.
