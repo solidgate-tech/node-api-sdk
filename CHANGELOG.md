@@ -2,6 +2,20 @@
 
 All notable changes to this package are documented in this file.
 
+## [0.4.5] - 2026-12-24
+
+- [`POST /reports/create`](https://api-docs.solidgate.com/api/v2/reports/create-report):
+  - Added the new `DISPUTES` enum value to `report_type`.
+- [`POST /reports/get`](https://api-docs.solidgate.com/api/v2/reports/get-report):
+  - Added the new `DISPUTES` enum value to `report_type`.
+- [`POST /reports/list`](https://api-docs.solidgate.com/api/v2/reports/list-reports):
+  - Added the new `DISPUTES` enum value to `report_type`.
+- `POST webhook:ReportGenerated`:
+  - Added the new `DISPUTES` enum value to `report_type`.
+- [`POST /routing-configs/get-version`](https://api-docs.solidgate.com/api/v2/routing/get-routing-config-version):
+  - Added the required property `route_sets/items/routes/items/segments/items/steps/items/default_fallback_policy/is_nt_to_card_unavailable_only` to the response with the `200` status.
+  - Added the required property `route_sets/items/routes/items/segments/items/steps/items/default_fallback_policy/is_nt_to_initial_ca_unavailable_only` to the response with the `200` status.
+
 ## [0.4.4] - 2026-12-23
 
 - **Breaking:** [`POST /api-keys/create`](https://api-docs.solidgate.com/api/v2/api-keys/create-api-key):

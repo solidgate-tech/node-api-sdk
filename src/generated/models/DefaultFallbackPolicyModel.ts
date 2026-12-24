@@ -35,6 +35,14 @@ export interface DefaultFallbackPolicyModel {
      * Retries with card data when the network token fails.
      */
     is_nt_to_card_enabled: boolean;
+    /**
+     * Whether the retry on the initial connector account runs only when the network token is unavailable or expired, or its tokenization or cryptogram failed, and not after a decline. `false` when the retry also runs after a decline, or when the retry is not enabled.
+     */
+    is_nt_to_initial_ca_unavailable_only: boolean;
+    /**
+     * Whether the retry with card data runs only when the network token is unavailable or expired, or its tokenization or cryptogram failed, and not after a decline. `false` when the retry also runs after a decline, or when the retry is not enabled.
+     */
+    is_nt_to_card_unavailable_only: boolean;
 }
 
 /**
@@ -45,6 +53,8 @@ export function instanceOfDefaultFallbackPolicyModel(value: object): value is De
     if (!('is_tra_to_3ds_enabled' in value) || value['is_tra_to_3ds_enabled'] === undefined) return false;
     if (!('is_nt_to_initial_ca_enabled' in value) || value['is_nt_to_initial_ca_enabled'] === undefined) return false;
     if (!('is_nt_to_card_enabled' in value) || value['is_nt_to_card_enabled'] === undefined) return false;
+    if (!('is_nt_to_initial_ca_unavailable_only' in value) || value['is_nt_to_initial_ca_unavailable_only'] === undefined) return false;
+    if (!('is_nt_to_card_unavailable_only' in value) || value['is_nt_to_card_unavailable_only'] === undefined) return false;
     return true;
 }
 
@@ -63,6 +73,8 @@ export function DefaultFallbackPolicyModelFromJSONTyped(json: any, ignoreDiscrim
         'is_tra_to_3ds_enabled': json['is_tra_to_3ds_enabled'],
         'is_nt_to_initial_ca_enabled': json['is_nt_to_initial_ca_enabled'],
         'is_nt_to_card_enabled': json['is_nt_to_card_enabled'],
+        'is_nt_to_initial_ca_unavailable_only': json['is_nt_to_initial_ca_unavailable_only'],
+        'is_nt_to_card_unavailable_only': json['is_nt_to_card_unavailable_only'],
     };
 }
 
@@ -81,6 +93,8 @@ export function DefaultFallbackPolicyModelToJSONTyped(value?: DefaultFallbackPol
         'is_tra_to_3ds_enabled': value['is_tra_to_3ds_enabled'],
         'is_nt_to_initial_ca_enabled': value['is_nt_to_initial_ca_enabled'],
         'is_nt_to_card_enabled': value['is_nt_to_card_enabled'],
+        'is_nt_to_initial_ca_unavailable_only': value['is_nt_to_initial_ca_unavailable_only'],
+        'is_nt_to_card_unavailable_only': value['is_nt_to_card_unavailable_only'],
     };
 }
 

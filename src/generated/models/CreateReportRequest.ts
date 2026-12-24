@@ -43,6 +43,7 @@ export const CreateReportRequestReportTypeEnum = {
     TaxTransactional: 'TAX_TRANSACTIONAL',
     InvoicePayments: 'INVOICE_PAYMENTS',
     TaxSummary: 'TAX_SUMMARY',
+    Disputes: 'DISPUTES',
 } as const;
 export type CreateReportRequestReportTypeEnum = typeof CreateReportRequestReportTypeEnum[keyof typeof CreateReportRequestReportTypeEnum];
 

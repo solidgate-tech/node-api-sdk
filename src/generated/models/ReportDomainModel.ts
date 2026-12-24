@@ -69,6 +69,7 @@ export const ReportDomainModelReportTypeEnum = {
     TaxTransactional: 'TAX_TRANSACTIONAL',
     InvoicePayments: 'INVOICE_PAYMENTS',
     TaxSummary: 'TAX_SUMMARY',
+    Disputes: 'DISPUTES',
 } as const;
 export type ReportDomainModelReportTypeEnum = typeof ReportDomainModelReportTypeEnum[keyof typeof ReportDomainModelReportTypeEnum] | (string & {});
 

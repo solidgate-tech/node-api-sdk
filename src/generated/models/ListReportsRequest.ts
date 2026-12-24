@@ -47,6 +47,7 @@ export const ListReportsRequestReportTypeEnum = {
     TaxTransactional: 'TAX_TRANSACTIONAL',
     InvoicePayments: 'INVOICE_PAYMENTS',
     TaxSummary: 'TAX_SUMMARY',
+    Disputes: 'DISPUTES',
 } as const;
 export type ListReportsRequestReportTypeEnum = typeof ListReportsRequestReportTypeEnum[keyof typeof ListReportsRequestReportTypeEnum];
 
