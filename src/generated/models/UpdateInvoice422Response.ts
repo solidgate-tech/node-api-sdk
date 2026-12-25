@@ -52,6 +52,7 @@ export const UpdateInvoice422ResponseCodeEnum = {
     CouponCodeNotFound: 'COUPON_CODE_NOT_FOUND',
     CouponCodeNotActive: 'COUPON_CODE_NOT_ACTIVE',
     IncompatibleStatus: 'INCOMPATIBLE_STATUS',
+    MixedProductVersions: 'MIXED_PRODUCT_VERSIONS',
     IdempotencyKeyReused: 'IDEMPOTENCY_KEY_REUSED',
 } as const;
 export type UpdateInvoice422ResponseCodeEnum = typeof UpdateInvoice422ResponseCodeEnum[keyof typeof UpdateInvoice422ResponseCodeEnum] | (string & {});

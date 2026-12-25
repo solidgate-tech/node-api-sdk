@@ -2,6 +2,51 @@
 
 All notable changes to this package are documented in this file.
 
+## [0.4.6] - 2026-12-25
+
+- **Breaking:** [`POST /invoices/create`](https://api-docs.solidgate.com/api/v2/invoices/create-invoice):
+  - **Breaking:** The `discounts` response property's maxItems was increased from `1` to `10` for the response status `200`.
+- **Breaking:** [`POST /invoices/finalize`](https://api-docs.solidgate.com/api/v2/invoices/finalize-invoice):
+  - **Breaking:** The `discounts` response property's maxItems was increased from `1` to `10` for the response status `200`.
+- **Breaking:** [`POST /invoices/get`](https://api-docs.solidgate.com/api/v2/invoices/get-invoice):
+  - **Breaking:** The `discounts` response property's maxItems was increased from `1` to `10` for the response status `200`.
+- **Breaking:** [`POST /invoices/update`](https://api-docs.solidgate.com/api/v2/invoices/update-invoice):
+  - **Breaking:** The `discounts` response property's maxItems was increased from `1` to `10` for the response status `200`.
+- **Breaking:** [`POST /invoices/void`](https://api-docs.solidgate.com/api/v2/invoices/void-invoice):
+  - **Breaking:** The `discounts` response property's maxItems was increased from `1` to `10` for the response status `200`.
+- [`POST /invoices/list`](https://api-docs.solidgate.com/api/v2/invoices/list-invoices):
+  - The `allOf[subschema #1]/items/items/discounts` response property's maxItems was increased from `1` to `10` for the response status `200`.
+- [`POST /invoices/search`](https://api-docs.solidgate.com/api/v2/invoices/search-invoices):
+  - The `allOf[subschema #1]/items/items/discounts` response property's maxItems was increased from `1` to `10` for the response status `200`.
+- `POST webhook:InvoiceCreated`:
+  - The `allOf[subschema #2]/data/invoice/discounts` request property's maxItems was increased from `1` to `10`.
+- `POST webhook:InvoiceDeleted`:
+  - The `allOf[subschema #2]/data/invoice/discounts` request property's maxItems was increased from `1` to `10`.
+- `POST webhook:InvoiceDunningStarted`:
+  - The `allOf[subschema #2]/data/invoice/discounts` request property's maxItems was increased from `1` to `10`.
+- `POST webhook:InvoiceFinalizationFailed`:
+  - The `allOf[subschema #2]/data/invoice/discounts` request property's maxItems was increased from `1` to `10`.
+- `POST webhook:InvoiceFinalized`:
+  - The `allOf[subschema #2]/data/invoice/discounts` request property's maxItems was increased from `1` to `10`.
+- `POST webhook:InvoicePaid`:
+  - The `allOf[subschema #2]/data/invoice/discounts` request property's maxItems was increased from `1` to `10`.
+- `POST webhook:InvoicePaymentFailed`:
+  - The `allOf[subschema #2]/data/invoice/discounts` request property's maxItems was increased from `1` to `10`.
+- `POST webhook:InvoiceUnpaid`:
+  - The `allOf[subschema #2]/data/invoice/discounts` request property's maxItems was increased from `1` to `10`.
+- `POST webhook:InvoiceUpdated`:
+  - The `allOf[subschema #2]/data/invoice/discounts` request property's maxItems was increased from `1` to `10`.
+- `POST webhook:InvoiceVoided`:
+  - The `allOf[subschema #2]/data/invoice/discounts` request property's maxItems was increased from `1` to `10`.
+- [`POST /invoices/create`](https://api-docs.solidgate.com/api/v2/invoices/create-invoice):
+  - Added the new `MIXED_PRODUCT_VERSIONS` enum value to `code`.
+- [`POST /invoices/update`](https://api-docs.solidgate.com/api/v2/invoices/update-invoice):
+  - Added the new `MIXED_PRODUCT_VERSIONS` enum value to `code`.
+- [`POST /subscriptions/create`](https://api-docs.solidgate.com/api/v2/subscriptions/create-subscription):
+  - Added the new `MIXED_PRODUCT_VERSIONS` enum value to `code`.
+- [`POST /subscriptions/update`](https://api-docs.solidgate.com/api/v2/subscriptions/update-subscription):
+  - Added the new `MIXED_PRODUCT_VERSIONS` enum value to `code`.
+
 ## [0.4.5] - 2026-12-24
 
 - [`POST /reports/create`](https://api-docs.solidgate.com/api/v2/reports/create-report):

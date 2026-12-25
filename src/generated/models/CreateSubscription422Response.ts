@@ -57,6 +57,7 @@ export const CreateSubscription422ResponseCodeEnum = {
     DuplicateProduct: 'DUPLICATE_PRODUCT',
     MultipleRecurringItems: 'MULTIPLE_RECURRING_ITEMS',
     NoRecurringItems: 'NO_RECURRING_ITEMS',
+    MixedProductVersions: 'MIXED_PRODUCT_VERSIONS',
     IdempotencyKeyReused: 'IDEMPOTENCY_KEY_REUSED',
 } as const;
 export type CreateSubscription422ResponseCodeEnum = typeof CreateSubscription422ResponseCodeEnum[keyof typeof CreateSubscription422ResponseCodeEnum] | (string & {});

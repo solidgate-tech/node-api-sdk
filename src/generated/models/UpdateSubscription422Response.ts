@@ -69,6 +69,7 @@ export const UpdateSubscription422ResponseCodeEnum = {
     InactiveRecurringLineItem: 'INACTIVE_RECURRING_LINE_ITEM',
     ProrateDelayedItems: 'PRORATE_DELAYED_ITEMS',
     ScheduledForPause: 'SCHEDULED_FOR_PAUSE',
+    MixedProductVersions: 'MIXED_PRODUCT_VERSIONS',
     IdempotencyKeyReused: 'IDEMPOTENCY_KEY_REUSED',
 } as const;
 export type UpdateSubscription422ResponseCodeEnum = typeof UpdateSubscription422ResponseCodeEnum[keyof typeof UpdateSubscription422ResponseCodeEnum] | (string & {});
